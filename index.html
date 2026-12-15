@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RakitKode</title>
+  <title>RakitKode — Materi Bertahap &amp; Latihan ABC + Esai Terpisah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -150,7 +150,7 @@
       margin: 12px auto 0;
       padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(10, 14, 23, 0.78);
+      background: rgba(10, 14, 23, 0.82);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -199,21 +199,31 @@
       display: none;
     }
 
-    .nav-group a {
+    .nav-group a, .nav-pill-link {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
       transition: all 0.22s ease;
     }
 
-    .nav-group a:hover {
+    .nav-group a:hover, .nav-pill-link:hover {
       color: #fff;
       background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-pill-highlight {
+      color: #e9d5ff !important;
+      background: rgba(192, 132, 252, 0.14) !important;
+      border-color: rgba(192, 132, 252, 0.34) !important;
     }
 
     .xp-badge {
@@ -253,12 +263,12 @@
     }
 
     section {
-      padding: 54px 0;
+      padding: 50px 0;
     }
 
     /* Hero */
     .hero {
-      padding: 48px 0 32px;
+      padding: 46px 0 28px;
       display: grid;
       grid-template-columns: 1.18fr 0.82fr;
       gap: 34px;
@@ -280,7 +290,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+      font-size: clamp(2.15rem, 4.2vw, 3.45rem);
       line-height: 1.1;
       margin-bottom: 18px;
       color: #fff;
@@ -302,7 +312,7 @@
 
     .cta-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -327,7 +337,7 @@
     }
 
     .btn-luminous {
-      background: linear-gradient(135deg, rgba(76, 201, 240, 0.9), rgba(74, 222, 128, 0.88));
+      background: linear-gradient(135deg, rgba(76, 201, 240, 0.92), rgba(74, 222, 128, 0.9));
       color: #041017;
       box-shadow: 0 12px 28px -10px rgba(76, 201, 240, 0.55);
     }
@@ -335,6 +345,19 @@
     .btn-luminous:hover {
       transform: translateY(-2px);
       box-shadow: 0 16px 34px -10px rgba(76, 201, 240, 0.72);
+    }
+
+    .btn-accent-lilac {
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.26), rgba(76, 201, 240, 0.22));
+      color: #f3e8ff;
+      border-color: rgba(192, 132, 252, 0.48);
+      box-shadow: 0 12px 26px -12px rgba(192, 132, 252, 0.45);
+    }
+
+    .btn-accent-lilac:hover {
+      transform: translateY(-2px);
+      border-color: rgba(192, 132, 252, 0.75);
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.36), rgba(76, 201, 240, 0.3));
     }
 
     .btn-frosted {
@@ -494,6 +517,95 @@
     .tok-kw  { color: #d8b4fe; font-weight: 600; }
     .tok-com { color: #64748b; font-style: italic; }
     .tok-num { color: #fcd34d; }
+
+    /* Dedicated ABC + Esai Section (Terpisah dari Kartu Materi) */
+    .ujian-shell {
+      padding: 24px;
+    }
+
+    .ujian-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .ujian-subtabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .subtab-btn {
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .subtab-btn.active {
+      background: rgba(192, 132, 252, 0.18);
+      color: #f3e8ff;
+      border-color: rgba(192, 132, 252, 0.52);
+    }
+
+    .soal-panel {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(6, 10, 18, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 16px;
+    }
+
+    .abc-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 0.89rem;
+      color: #e2e8f0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .abc-opt:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(76, 201, 240, 0.35);
+    }
+
+    .abc-opt input {
+      margin-top: 3px;
+      accent-color: var(--accent-sky);
+    }
+
+    .nilai-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.38);
+      color: #dcfce7;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .nilai-banner.show {
+      display: block;
+    }
 
     /* Nilai Rekap Section */
     .nilai-box {
@@ -714,7 +826,7 @@
       white-space: pre-wrap;
     }
 
-    /* Modal & Quiz ABC + Esai */
+    /* Modal Baca Materi (Murni Materi, Tanpa Soal Tercampur) */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -733,7 +845,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 720px;
+      max-width: 680px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 24px;
@@ -754,52 +866,6 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 0.87rem;
       color: #e2e8f0;
-    }
-
-    .latihan-box {
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(8, 13, 24, 0.85);
-      border: 1px solid rgba(76, 201, 240, 0.24);
-      margin-bottom: 16px;
-    }
-
-    .abc-opt {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 9px 12px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      margin-top: 7px;
-      cursor: pointer;
-      font-size: 0.87rem;
-      color: #e2e8f0;
-    }
-
-    .abc-opt:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .abc-opt input {
-      margin-top: 3px;
-      accent-color: var(--accent-sky);
-    }
-
-    .nilai-banner {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 13px;
-      background: rgba(74, 222, 128, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      color: #dcfce7;
-      font-size: 0.87rem;
-      display: none;
-    }
-
-    .nilai-banner.show {
-      display: block;
     }
 
     .field {
@@ -915,6 +981,7 @@
 
     <nav class="nav-group">
       <a href="#materi">Materi</a>
+      <a href="#latihan-abc-esai" class="nav-pill-highlight">ABC + Esai</a>
       <a href="#nilai-saya">Nilai</a>
       <a href="#video-ai">Video AI</a>
       <a href="#simulasi">Simulasi</a>
@@ -930,13 +997,14 @@
   <main class="wrap">
     <section class="hero">
       <div class="reveal">
-        <div class="kicker">✦ Full Materi Bertahap • Soal ABC &amp; Esai • Nilai Otomatis</div>
+        <div class="kicker">✦ Full Materi Bertahap • Halaman ABC + Esai Terpisah • Nilai Otomatis</div>
         <h1 class="font-serif-display">Dari dasar sampai rumit, <em>lalu uji nilai tiap materi.</em></h1>
         <p>
-          Pelajari materi terpisah dari dasar ke tingkat lebih kompleks (HTML, CSS, JavaScript, dan Python). Di tiap materi tersedia <strong>soal ABC</strong> dan <strong>esai</strong>; klik <strong>Materi Selesai</strong> untuk menghitung dan menampilkan nilai materi yang dikerjakan.
+          Pelajari materi terpisah dari dasar ke tingkat lebih kompleks (HTML, CSS, JavaScript, dan Python). Soal <strong>ABC</strong> dan <strong>Esai</strong> dipisah di menu khusus <strong>ABC + Esai</strong> agar membaca materi tetap fokus.
         </p>
         <div class="cta-row">
           <a href="#materi" class="btn btn-luminous">Mulai Materi</a>
+          <a href="#latihan-abc-esai" class="btn btn-accent-lilac">✦ ABC + Esai</a>
           <a href="#nilai-saya" class="btn btn-frosted">Lihat Nilai</a>
           <button type="button" class="btn btn-frosted" id="openMakeCard">+ Buat Kartu</button>
         </div>
@@ -944,20 +1012,24 @@
 
       <div class="liquid-glass reveal" style="padding: 22px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <span class="mono" style="font-size:0.78rem; color:var(--text-secondary);">alur_materi_dan_nilai.txt</span>
-          <span class="badge-pill b-css">ABC + ESAI</span>
+          <span class="mono" style="font-size:0.78rem; color:var(--text-secondary);">alur_belajar_terpisah.txt</span>
+          <span class="badge-pill b-css">MATERI ≠ SOAL</span>
         </div>
         <pre class="code-area" style="max-height:none; background:transparent; padding:0;"><code id="heroSnippet"></code></pre>
       </div>
     </section>
 
+    <!-- 1. BAGIAN MATERI SAJA (TIDAK DICAMPUR SOAL) -->
     <section id="materi">
       <div class="sec-top reveal">
         <div>
           <h2 class="font-serif-display">Kartu Materi Terpisah</h2>
-          <p>Buka materi, baca penjelasan, jawab soal ABC &amp; esai, lalu tekan <strong>Materi Selesai</strong> untuk melihat nilai.</p>
+          <p>Fokus membaca materi &amp; contoh kode dari dasar sampai rumit. Untuk mengerjakan soal, klik tombol <strong>ABC + Esai</strong>.</p>
         </div>
-        <button type="button" class="btn btn-frosted btn-sm" id="openMakeCard2">+ Tambah Kartu Materi</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="#latihan-abc-esai" class="btn btn-accent-lilac btn-sm">✦ Buka Menu ABC + Esai</a>
+          <button type="button" class="btn btn-frosted btn-sm" id="openMakeCard2">+ Tambah Kartu</button>
+        </div>
       </div>
 
       <div class="filter-pills reveal" id="filterPills">
@@ -972,6 +1044,67 @@
       <div class="cards-grid" id="cardsGrid"></div>
     </section>
 
+    <!-- 2. BAGIAN KHUSUS TOMBOL BARU: ABC + ESAI (DIPISAH DARI MATERI) -->
+    <section id="latihan-abc-esai">
+      <div class="sec-top reveal">
+        <div>
+          <h2 class="font-serif-display">Ruang Latihan ABC + Esai</h2>
+          <p>Bagian soal terpisah dari kartu materi. Pilih materi, kerjakan tab <strong>Pilihan Ganda (ABC)</strong> dan <strong>Esai</strong>, lalu tekan <strong>Materi Selesai</strong>.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass ujian-shell reveal">
+        <div class="ujian-top-bar">
+          <div style="flex:1; min-width:230px;">
+            <label for="ujianLessonSelect" style="display:block; font-size:0.76rem; font-weight:700; color:var(--accent-sky); margin-bottom:6px;">PILIH MATERI YANG DIKERJAKAN</label>
+            <select id="ujianLessonSelect" class="input-ctrl" style="width:100%;"></select>
+          </div>
+          <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
+            <button type="button" class="btn btn-frosted btn-sm" id="ujianReadMateriBtn">📖 Baca Materi Ini Dulu</button>
+          </div>
+        </div>
+
+        <!-- Tab Pemisah ABC dan Esai -->
+        <div class="ujian-subtabs" id="ujianSubtabs">
+          <button type="button" class="subtab-btn active" data-tab="abc">1. Soal Pilihan Ganda (ABC)</button>
+          <button type="button" class="subtab-btn" data-tab="esai">2. Soal Esai</button>
+          <button type="button" class="subtab-btn" data-tab="keduanya">Tampilkan Keduanya</button>
+        </div>
+
+        <!-- Panel Soal ABC -->
+        <div class="soal-panel" id="panelAbc">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <span class="badge-pill b-html">BAGIAN A • PILIHAN GANDA (50 POIN)</span>
+            <span id="abcStatusBadge" style="font-size:0.78rem; color:var(--text-secondary);">Belum dijawab</span>
+          </div>
+          <div style="font-size:0.95rem; font-weight:700; color:#fff; margin-bottom:6px;" id="ujianAbcPrompt"></div>
+          <div id="ujianAbcOptions"></div>
+          <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-frosted btn-sm" id="nextToEsaiBtn">Lanjut ke Esai →</button>
+          </div>
+        </div>
+
+        <!-- Panel Soal Esai -->
+        <div class="soal-panel" id="panelEsai">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <span class="badge-pill b-css">BAGIAN B • ESAI (50 POIN)</span>
+            <span id="esaiStatusBadge" style="font-size:0.78rem; color:var(--text-secondary);">Belum diisi</span>
+          </div>
+          <label for="ujianEsaiInput" style="display:block; font-size:0.95rem; font-weight:700; color:#fff; margin-bottom:8px;" id="ujianEsaiPrompt"></label>
+          <textarea id="ujianEsaiInput" class="input-ctrl" style="width:100%;" rows="4" placeholder="Tulis jawaban esai dengan bahasamu sendiri..."></textarea>
+          <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:6px;" id="ujianEsaiHint"></div>
+        </div>
+
+        <div class="nilai-banner" id="ujianScoreBanner"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button type="button" class="btn btn-luminous" id="ujianDoneBtn">✓ Materi Selesai &amp; Hitung Nilai</button>
+          <a href="#nilai-saya" class="btn btn-frosted">Lihat Semua Nilai ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REKAP NILAI -->
     <section id="nilai-saya">
       <div class="sec-top reveal">
         <div>
@@ -1000,6 +1133,7 @@
       </div>
     </section>
 
+    <!-- 4. VIDEO AI -->
     <section id="video-ai">
       <div class="sec-top reveal">
         <div>
@@ -1035,6 +1169,7 @@
       </div>
     </section>
 
+    <!-- 5. SIMULASI JALAN KODE -->
     <section id="simulasi">
       <div class="sec-top reveal">
         <div>
@@ -1080,6 +1215,7 @@
       </div>
     </section>
 
+    <!-- 6. LIVE CODE LAB -->
     <section id="lab">
       <div class="sec-top reveal">
         <div>
@@ -1112,7 +1248,7 @@
     </section>
   </main>
 
-  <!-- Modal Penjelasan + ABC + Esai + Tombol Materi Selesai -->
+  <!-- Modal Baca Materi (Khusus Penjelasan Materi Saja, Tidak Dicampur Soal) -->
   <div class="modal-bg" id="detailModal">
     <div class="liquid-glass modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -1124,36 +1260,16 @@
       <ul class="notes-list" id="mPoints"></ul>
       <div style="background:rgba(245,158,11,0.08); border-left:3px solid var(--accent-warm); padding:10px 14px; border-radius:0 12px 12px 0; font-size:0.85rem; color:#fde68a; margin-bottom:16px;" id="mTip"></div>
 
-      <div class="code-shell" style="margin-bottom:16px;">
+      <div class="code-shell" style="margin-bottom:18px;">
         <div class="code-bar">
           <span class="mono" id="mFile"></span>
           <button type="button" class="btn btn-frosted btn-sm" id="mCopy">Salin</button>
         </div>
-        <pre class="code-area" style="max-height:210px;"><code id="mCode"></code></pre>
-      </div>
-
-      <!-- Latihan ABC & Esai -->
-      <div class="latihan-box">
-        <div style="font-size:0.78rem; font-weight:800; color:#7dd3fc; letter-spacing:0.04em; margin-bottom:10px;">
-          LATIHAN MATERI (PILIHAN GANDA ABC &amp; ESAI)
-        </div>
-
-        <div style="margin-bottom:14px;">
-          <div style="font-size:0.9rem; font-weight:700; color:#fff;" id="qAbcPrompt"></div>
-          <div id="qAbcOptions"></div>
-        </div>
-
-        <div>
-          <label for="qEsaiInput" style="display:block; font-size:0.9rem; font-weight:700; color:#fff; margin-bottom:6px;" id="qEsaiPrompt"></label>
-          <textarea id="qEsaiInput" class="input-ctrl" style="width:100%;" rows="3" placeholder="Tulis jawaban esai singkat dengan bahasamu sendiri..."></textarea>
-          <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:4px;" id="qEsaiHint"></div>
-        </div>
-
-        <div class="nilai-banner" id="mScoreBanner"></div>
+        <pre class="code-area" style="max-height:220px;"><code id="mCode"></code></pre>
       </div>
 
       <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-luminous" id="mDoneBtn">✓ Materi Selesai &amp; Hitung Nilai</button>
+        <button type="button" class="btn btn-accent-lilac" id="mGoQuizBtn">✦ Kerjakan Soal ABC + Esai →</button>
         <button type="button" class="btn btn-frosted" id="mOpenLabBtn">Buka di Code Lab →</button>
       </div>
     </div>
@@ -1262,12 +1378,12 @@
 </body>
 </html>`,
         abc: {
-          q: "ABC: Bagian mana yang berisi konten utama yang terlihat langsung oleh pengunjung di layar browser?",
+          q: "Bagian mana yang berisi konten utama yang terlihat langsung oleh pengunjung di layar browser?",
           opts: ["A. <head>", "B. <body>", "C. <!DOCTYPE html>", "D. <meta>"],
           ans: 1
         },
         esai: {
-          q: "Esai: Jelaskan secara singkat perbedaan fungsi <head> dan <body> pada dokumen HTML.",
+          q: "Jelaskan secara singkat perbedaan fungsi <head> dan <body> pada dokumen HTML.",
           keys: ["head", "body", "judul", "isi", "tampil", "layar", "info"],
           hint: "Sebutkan fungsi <head> (info/judul) dan <body> (isi yang tampil di layar)."
         }
@@ -1304,12 +1420,12 @@
 </body>
 </html>`,
         abc: {
-          q: "ABC: Tag manakah yang digunakan untuk membuat tautan (link) ke halaman lain?",
+          q: "Tag manakah yang digunakan untuk membuat tautan (link) ke halaman lain?",
           opts: ["A. <p>", "B. <br>", "C. <a>", "D. <ul>"],
           ans: 2
         },
         esai: {
-          q: "Esai: Apa perbedaan daftar <ul> dengan <ol>, dan tag apa yang dipakai di dalamnya?",
+          q: "Apa perbedaan daftar <ul> dengan <ol>, dan tag apa yang dipakai di dalamnya?",
           keys: ["ul", "ol", "li", "poin", "angka", "urut", "daftar"],
           hint: "Bandingkan poin/simbol vs nomor urut serta tag item <li>."
         }
@@ -1348,12 +1464,12 @@
   <p>Class mengatur tampilan tanpa mengubah struktur tag HTML.</p>
 </div>`,
         abc: {
-          q: "ABC: Awalan tanda apa yang dipakai untuk menulis selector class di CSS?",
+          q: "Awalan tanda apa yang dipakai untuk menulis selector class di CSS?",
           opts: ["A. Tanda pagar (#)", "B. Tanda titik (.)", "C. Tanda bintang (*)", "D. Titik dua (:)"],
           ans: 1
         },
         esai: {
-          q: "Esai: Mengapa selector class lebih disarankan untuk gaya yang dipakai berulang dibanding ID?",
+          q: "Mengapa selector class lebih disarankan untuk gaya yang dipakai berulang dibanding ID?",
           keys: ["class", "id", "ulang", "berulang", "unik", "satu", "gaya"],
           hint: "Jelaskan bahwa class bisa dipakai banyak elemen sedangkan ID idealnya unik."
         }
@@ -1385,12 +1501,12 @@
 </style>
 <div class="kotak-box">Lebar tetap 240px termasuk padding &amp; border.</div>`,
         abc: {
-          q: "ABC: Properti mana yang memberi jarak di dalam bingkai elemen?",
+          q: "Properti mana yang memberi jarak di dalam bingkai elemen?",
           opts: ["A. margin", "B. padding", "C. float", "D. display"],
           ans: 1
         },
         esai: {
-          q: "Esai: Apa fungsi box-sizing: border-box pada tata letak CSS?",
+          q: "Apa fungsi box-sizing: border-box pada tata letak CSS?",
           keys: ["border-box", "lebar", "width", "padding", "border", "ukuran", "hitung"],
           hint: "Jelaskan pengaruhnya terhadap perhitungan lebar/tinggi bersama padding dan border."
         }
@@ -1427,12 +1543,12 @@
   <div class="item-g">Kolom 2</div>
 </div>`,
         abc: {
-          q: "ABC: Properti apa yang mengatur jarak antar-item pada Flexbox maupun CSS Grid?",
+          q: "Properti apa yang mengatur jarak antar-item pada Flexbox maupun CSS Grid?",
           opts: ["A. gap", "B. z-index", "C. alt", "D. src"],
           ans: 0
         },
         esai: {
-          q: "Esai: Kapan sebaiknya memilih CSS Grid dibanding Flexbox?",
+          q: "Kapan sebaiknya memilih CSS Grid dibanding Flexbox?",
           keys: ["grid", "flex", "baris", "kolom", "dua", "dimensi", "layout"],
           hint: "Bandingkan tata letak satu arah vs dua arah (baris dan kolom)."
         }
@@ -1476,12 +1592,12 @@
   <p>Posisi absolute mengacu pada induk relative.</p>
 </div>`,
         abc: {
-          q: "ABC: Elemen dengan position: absolute akan mengacu pada induk terdekat yang memiliki...",
+          q: "Elemen dengan position: absolute akan mengacu pada induk terdekat yang memiliki...",
           opts: ["A. position selain static", "B. warna merah", "C. font monospace", "D. margin 0"],
           ans: 0
         },
         esai: {
-          q: "Esai: Jelaskan fungsi z-index ketika dua elemen saling tumpang tindih.",
+          q: "Jelaskan fungsi z-index ketika dua elemen saling tumpang tindih.",
           keys: ["z-index", "tumpuk", "depan", "belakang", "lapisan", "urutan"],
           hint: "Jelaskan pengaruh nilai angka besar vs kecil pada urutan tumpukan."
         }
@@ -1518,12 +1634,12 @@
 </style>
 <div class="kartu-kaca">Variabel CSS + Blur + Keyframes</div>`,
         abc: {
-          q: "ABC: Sintaks mana yang benar untuk memakai variabel CSS bernama --warna-utama?",
+          q: "Sintaks mana yang benar untuk memakai variabel CSS bernama --warna-utama?",
           opts: ["A. $warna-utama", "B. var(--warna-utama)", "C. @warna-utama", "D. get(--warna-utama)"],
           ans: 1
         },
         esai: {
-          q: "Esai: Mengapa menganimasikan transform lebih dianjurkan dibanding mengubah posisi tata letak secara langsung?",
+          q: "Mengapa menganimasikan transform lebih dianjurkan dibanding mengubah posisi tata letak secara langsung?",
           keys: ["transform", "performa", "halus", "layout", "cepat", "animasi", "fps"],
           hint: "Sebutkan soal kelancaran/performa animasi dan hindari hitung ulang layout berulang."
         }
@@ -1551,12 +1667,12 @@
   document.getElementById("out-js1").textContent = mapel + " -> Nilai: " + nilai;
 <\/script>`,
         abc: {
-          q: "ABC: Kata kunci mana yang dipakai untuk variabel yang nilainya akan berubah-ubah?",
+          q: "Kata kunci mana yang dipakai untuk variabel yang nilainya akan berubah-ubah?",
           opts: ["A. const", "B. let", "C. static", "D. void"],
           ans: 1
         },
         esai: {
-          q: "Esai: Apa perbedaan utama const dan let di JavaScript?",
+          q: "Apa perbedaan utama const dan let di JavaScript?",
           keys: ["const", "let", "ubah", "tetap", "nilai", "reassign"],
           hint: "Jelaskan apakah nilainya bisa di-assign ulang atau tidak."
         }
@@ -1583,12 +1699,12 @@
   document.getElementById("out-js2").textContent = teks;
 <\/script>`,
         abc: {
-          q: "ABC: Struktur apa yang tepat untuk menjalankan blok kode berulang kali dengan jumlah putaran jelas?",
+          q: "Struktur apa yang tepat untuk menjalankan blok kode berulang kali dengan jumlah putaran jelas?",
           opts: ["A. for loop", "B. break", "C. return", "D. typeof"],
           ans: 0
         },
         esai: {
-          q: "Esai: Jelaskan fungsi percabangan if dan else dalam alur program.",
+          q: "Jelaskan fungsi percabangan if dan else dalam alur program.",
           keys: ["if", "else", "kondisi", "benar", "salah", "keputusan", "jalur"],
           hint: "Jelaskan bagaimana program memilih jalur saat kondisi benar atau salah."
         }
@@ -1613,12 +1729,12 @@
   document.getElementById("out-js3").textContent = "Angka >= 30: " + besar.join(", ");
 <\/script>`,
         abc: {
-          q: "ABC: Method array mana yang dipakai untuk menyaring elemen berdasarkan syarat tertentu?",
+          q: "Method array mana yang dipakai untuk menyaring elemen berdasarkan syarat tertentu?",
           opts: ["A. push()", "B. filter()", "C. pop()", "D. trim()"],
           ans: 1
         },
         esai: {
-          q: "Esai: Apa kegunaan Object dalam menyimpan data di JavaScript?",
+          q: "Apa kegunaan Object dalam menyimpan data di JavaScript?",
           keys: ["object", "key", "value", "properti", "data", "pasangan"],
           hint: "Sebutkan pasangan kunci dan nilai (key-value / properti)."
         }
@@ -1646,12 +1762,12 @@
   });
 <\/script>`,
         abc: {
-          q: "ABC: Method mana yang digunakan untuk mendengarkan aksi klik pada elemen DOM?",
+          q: "Method mana yang digunakan untuk mendengarkan aksi klik pada elemen DOM?",
           opts: ["A. addEventListener", "B. parseInt", "C. Math.round", "D. setInterval"],
           ans: 0
         },
         esai: {
-          q: "Esai: Mengapa event delegation bermanfaat pada daftar item dinamis?",
+          q: "Mengapa event delegation bermanfaat pada daftar item dinamis?",
           keys: ["delegation", "induk", "parent", "event", "efisien", "dinamis", "listener"],
           hint: "Jelaskan penggunaan satu listener pada induk untuk banyak item."
         }
@@ -1682,12 +1798,12 @@
   cekProses();
 <\/script>`,
         abc: {
-          q: "ABC: Blok kode mana yang dipakai untuk menangkap error saat menjalankan operasi dengan await?",
+          q: "Blok kode mana yang dipakai untuk menangkap error saat menjalankan operasi dengan await?",
           opts: ["A. try ... catch", "B. switch ... case", "C. do ... while", "D. import ... from"],
           ans: 0
         },
         esai: {
-          q: "Esai: Mengapa localStorage menggunakan JSON.stringify saat menyimpan object?",
+          q: "Mengapa localStorage menggunakan JSON.stringify saat menyimpan object?",
           keys: ["json", "stringify", "string", "teks", "localstorage", "object"],
           hint: "Jelaskan bahwa localStorage menyimpan data dalam bentuk string/teks."
         }
@@ -1714,12 +1830,12 @@ total = harga * qty
 
 print(f"{qty}x {item} = Rp {total}")`,
         abc: {
-          q: "ABC: Awalan huruf apa yang dipakai untuk f-string di Python?",
+          q: "Awalan huruf apa yang dipakai untuk f-string di Python?",
           opts: ["A. f atau F", "B. p atau P", "C. v atau V", "D. s atau S"],
           ans: 0
         },
         esai: {
-          q: "Esai: Apa keuntungan memakai f-string dibanding menggabungkan string dengan tanda +?",
+          q: "Apa keuntungan memakai f-string dibanding menggabungkan string dengan tanda +?",
           keys: ["f-string", "mudah", "baca", "variabel", "singkat", "format"],
           hint: "Sebutkan kemudahan membaca dan menyisipkan nilai variabel langsung."
         }
@@ -1747,12 +1863,12 @@ else:
 
 print(f"Progres {persen_tercapai}%: {status}")`,
         abc: {
-          q: "ABC: Kata kunci kondisi alternatif di Python setelah if adalah...",
+          q: "Kata kunci kondisi alternatif di Python setelah if adalah...",
           opts: ["A. elseif", "B. elif", "C. otherwise", "D. case"],
           ans: 1
         },
         esai: {
-          q: "Esai: Kapan blok else dijalankan pada struktur if - elif - else?",
+          q: "Kapan blok else dijalankan pada struktur if - elif - else?",
           keys: ["else", "tidak", "terpenuhi", "salah", "semua", "kondisi"],
           hint: "Jelaskan bahwa else jalan saat kondisi if dan elif tidak terpenuhi."
         }
@@ -1774,12 +1890,12 @@ for hari in range(1, 5):
     saldo = saldo + 20000
     print(f"Hari {hari} -> Rp {saldo}")`,
         abc: {
-          q: "ABC: Apa saja angka yang dihasilkan oleh range(1, 4) di Python?",
+          q: "Apa saja angka yang dihasilkan oleh range(1, 4) di Python?",
           opts: ["A. 1, 2, 3, 4", "B. 1, 2, 3", "C. 0, 1, 2, 3", "D. 2, 3, 4"],
           ans: 1
         },
         esai: {
-          q: "Esai: Bagaimana cara mengakumulasi nilai dalam perulangan for?",
+          q: "Bagaimana cara mengakumulasi nilai dalam perulangan for?",
           keys: ["akumulasi", "tambah", "variabel", "loop", "nilai", "simpan"],
           hint: "Jelaskan penggunaan variabel penampung yang diperbarui tiap putaran."
         }
@@ -1804,12 +1920,12 @@ for hari in range(1, 5):
 for row in catatan:
     print(f"{row['topik']} -> {row['paham']}")`,
         abc: {
-          q: "ABC: Tanda kurung mana yang dipakai untuk membuat dictionary di Python?",
+          q: "Tanda kurung mana yang dipakai untuk membuat dictionary di Python?",
           opts: ["A. [ ]", "B. { }", "C. ( )", "D. < >"],
           ans: 1
         },
         esai: {
-          q: "Esai: Apa perbedaan utama list dan dictionary di Python?",
+          q: "Apa perbedaan utama list dan dictionary di Python?",
           keys: ["list", "dictionary", "urutan", "indeks", "kunci", "key", "value"],
           hint: "Bandingkan data berurutan/indeks dengan pasangan kunci-nilai."
         }
@@ -1832,25 +1948,27 @@ for row in catatan:
 print("Hasil 1:", setelah_potongan(120000, 10))
 print("Hasil 2:", setelah_potongan(250000, 20))`,
         abc: {
-          q: "ABC: Kata kunci apa yang dipakai untuk mengembalikan nilai hasil dari dalam fungsi Python?",
+          q: "Kata kunci apa yang dipakai untuk mengembalikan nilai hasil dari dalam fungsi Python?",
           opts: ["A. return", "B. break", "C. pass", "D. yield"],
           ans: 0
         },
         esai: {
-          q: "Esai: Mengapa membungkus logika ke dalam fungsi bermanfaat?",
+          q: "Mengapa membungkus logika ke dalam fungsi bermanfaat?",
           keys: ["fungsi", "ulang", "rapi", "mudah", "kode", "parameter"],
           hint: "Jelaskan soal penggunaan ulang kode dan kerapian struktur."
         }
       }
     ];
 
-    let doneList = JSON.parse(localStorage.getItem("rk_v7_done") || "[]");
-    let customList = JSON.parse(localStorage.getItem("rk_v7_custom") || "[]");
-    let scoreMap = JSON.parse(localStorage.getItem("rk_v7_scores") || "{}");
-    let answerMap = JSON.parse(localStorage.getItem("rk_v7_answers") || "{}");
+    let doneList = JSON.parse(localStorage.getItem("rk_v8_done") || "[]");
+    let customList = JSON.parse(localStorage.getItem("rk_v8_custom") || "[]");
+    let scoreMap = JSON.parse(localStorage.getItem("rk_v8_scores") || "{}");
+    let answerMap = JSON.parse(localStorage.getItem("rk_v8_answers") || "{}");
 
     let activeFilter = "all";
     let modalTarget = null;
+    let selectedQuizId = LESSONS[0].id;
+    let ujianTabMode = "abc";
 
     function allLessons() {
       return [...LESSONS, ...customList];
@@ -1867,7 +1985,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
     function gradeLesson(item, abcIdx, esaiText) {
       const abc = item.abc || { ans: 0 };
       const esai = item.esai || { keys: ["kode", "belajar", "fungsi", "struktur"] };
-      const abcScore = (Number(abcIdx) === Number(abc.ans)) ? 50 : 0;
+      const abcScore = (abcIdx !== null && Number(abcIdx) === Number(abc.ans)) ? 50 : 0;
 
       const cleanAns = String(esaiText || "").toLowerCase().trim();
       const words = cleanAns.split(/\s+/).filter(Boolean);
@@ -1883,7 +2001,82 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       }
 
       const total = Math.min(100, abcScore + esaiScore);
-      return { abcScore, esaiScore, total, matched, totalKeys: keys.length };
+      return { abcScore, esaiScore, total };
+    }
+
+    function renderUjianDropdown() {
+      const sel = document.getElementById("ujianLessonSelect");
+      const items = allLessons();
+      if (!items.some(x => x.id === selectedQuizId) && items.length) {
+        selectedQuizId = items[0].id;
+      }
+      sel.innerHTML = items.map(item => {
+        const sc = scoreMap[item.id];
+        const tag = doneList.includes(item.id) && sc ? ` — [Selesai • Nilai: ${sc.total}]` : "";
+        return `<option value="${esc(item.id)}" ${item.id === selectedQuizId ? "selected" : ""}>${esc(item.title)}${tag}</option>`;
+      }).join("");
+    }
+
+    function renderUjianPanel() {
+      renderUjianDropdown();
+      const item = allLessons().find(x => x.id === selectedQuizId) || allLessons()[0];
+      if (!item) return;
+
+      const abc = item.abc || {
+        q: "Langkah pertama yang baik saat mempelajari materi ini adalah...",
+        opts: ["A. Memahami konsep dasar", "B. Menghafal tanpa mencoba", "C. Mengabaikan error", "D. Menutup editor"],
+        ans: 0
+      };
+      const esai = item.esai || {
+        q: "Tuliskan ringkasan singkat dari materi ini dengan bahasamu sendiri.",
+        keys: ["materi", "kode", "konsep", "fungsi"],
+        hint: "Jelaskan inti materi dan contoh penggunaannya."
+      };
+
+      const saved = answerMap[item.id] || { abc: null, esai: "" };
+      document.getElementById("ujianAbcPrompt").textContent = abc.q;
+      document.getElementById("ujianAbcOptions").innerHTML = abc.opts.map((opt, idx) => `
+        <label class="abc-opt">
+          <input type="radio" name="ujianAbcChoice" value="${idx}" ${saved.abc === idx ? "checked" : ""} />
+          <span>${esc(opt)}</span>
+        </label>
+      `).join("");
+
+      document.getElementById("ujianEsaiPrompt").textContent = esai.q;
+      document.getElementById("ujianEsaiInput").value = saved.esai || "";
+      document.getElementById("ujianEsaiHint").textContent = "Petunjuk: " + esai.hint;
+
+      document.getElementById("abcStatusBadge").textContent = saved.abc !== null ? "Sudah dipilih" : "Belum dipilih";
+      document.getElementById("abcStatusBadge").style.color = saved.abc !== null ? "var(--accent-mint)" : "var(--text-secondary)";
+
+      const hasEsai = Boolean((saved.esai || "").trim());
+      document.getElementById("esaiStatusBadge").textContent = hasEsai ? "Sudah diisi" : "Belum diisi";
+      document.getElementById("esaiStatusBadge").style.color = hasEsai ? "var(--accent-mint)" : "var(--text-secondary)";
+
+      // Kontrol visibilitas tab ABC vs Esai
+      document.getElementById("panelAbc").style.display = (ujianTabMode === "abc" || ujianTabMode === "keduanya") ? "block" : "none";
+      document.getElementById("panelEsai").style.display = (ujianTabMode === "esai" || ujianTabMode === "keduanya") ? "block" : "none";
+      document.getElementById("nextToEsaiBtn").style.display = ujianTabMode === "abc" ? "inline-flex" : "none";
+
+      const isDone = doneList.includes(item.id);
+      const sc = scoreMap[item.id];
+      const banner = document.getElementById("ujianScoreBanner");
+
+      if (isDone && sc) {
+        banner.innerHTML = `<strong>Materi Selesai (${esc(item.title)})</strong> — Nilai Akhir: <strong>${sc.total}/100</strong> (ABC: ${sc.abcScore}/50 • Esai: ${sc.esaiScore}/50).`;
+        banner.classList.add("show");
+        document.getElementById("ujianDoneBtn").textContent = "✓ Perbarui Nilai & Materi Selesai";
+      } else {
+        banner.textContent = "";
+        banner.classList.remove("show");
+        document.getElementById("ujianDoneBtn").textContent = "✓ Materi Selesai & Hitung Nilai";
+      }
+    }
+
+    function openQuizFor(id) {
+      selectedQuizId = id;
+      renderUjianPanel();
+      document.getElementById("latihan-abc-esai").scrollIntoView({ behavior: "smooth" });
     }
 
     function renderScoreboard() {
@@ -1902,7 +2095,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
 
       const listEl = document.getElementById("nilaiList");
       if (!doneItems.length) {
-        listEl.innerHTML = `<div style="grid-column:1/-1; color:var(--text-secondary); font-size:0.9rem;">Belum ada materi yang ditandai selesai. Buka salah satu kartu materi, jawab soal ABC &amp; esai, lalu klik <strong>Materi Selesai &amp; Hitung Nilai</strong>.</div>`;
+        listEl.innerHTML = `<div style="grid-column:1/-1; color:var(--text-secondary); font-size:0.9rem;">Belum ada materi yang selesai. Buka menu <strong>ABC + Esai</strong>, kerjakan soal, lalu tekan <strong>Materi Selesai &amp; Hitung Nilai</strong>.</div>`;
         return;
       }
 
@@ -1938,7 +2131,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       });
 
       if (!items.length) {
-        grid.innerHTML = `<div class="liquid-glass" style="padding:24px; grid-column:1/-1; text-align:center; color:var(--text-secondary);">Belum ada kartu di kategori ini. Tekan <strong>+ Tambah Kartu Materi</strong> untuk membuatnya.</div>`;
+        grid.innerHTML = `<div class="liquid-glass" style="padding:24px; grid-column:1/-1; text-align:center; color:var(--text-secondary);">Belum ada kartu di kategori ini. Tekan <strong>+ Tambah Kartu</strong> untuk membuatnya.</div>`;
         syncXP();
         return;
       }
@@ -1953,7 +2146,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
               <span class="badge-pill ${cls}">${esc(item.badge)}</span>
               <div style="display:flex; align-items:center; gap:6px;">
                 ${done && sc ? `<span class="score-chip">Nilai: ${sc.total}</span>` : ""}
-                <span style="font-size:0.78rem; font-weight:700; color:${done ? "var(--accent-mint)" : "var(--text-secondary)"};">${done ? "✓ Selesai" : "ABC + Esai"}</span>
+                <span style="font-size:0.78rem; font-weight:700; color:${done ? "var(--accent-mint)" : "var(--text-secondary)"};">${done ? "✓ Selesai" : "Materi"}</span>
               </div>
             </div>
             <h3 style="font-size:1.08rem; font-weight:700; color:#fff;">${esc(item.title)}</h3>
@@ -1965,9 +2158,10 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
               </div>
               <pre class="code-area"><code>${hiCode(item.code)}</code></pre>
             </div>
-            <div style="display:flex; justify-content:space-between; gap:8px; margin-top:auto;">
-              <button type="button" class="btn btn-frosted btn-sm open-btn" data-id="${esc(item.id)}">Materi &amp; Soal</button>
-              <button type="button" class="btn btn-luminous btn-sm lab-btn" data-id="${esc(item.id)}">Coba di Lab →</button>
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-top:auto; flex-wrap:wrap;">
+              <button type="button" class="btn btn-frosted btn-sm open-btn" data-id="${esc(item.id)}">Baca Materi</button>
+              <button type="button" class="btn btn-accent-lilac btn-sm quiz-btn" data-id="${esc(item.id)}">ABC + Esai</button>
+              <button type="button" class="btn btn-luminous btn-sm lab-btn" data-id="${esc(item.id)}">Lab →</button>
             </div>
           </article>
         `;
@@ -1979,6 +2173,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
         });
       });
       grid.querySelectorAll(".open-btn").forEach(b => b.addEventListener("click", () => openLessonModal(b.dataset.id)));
+      grid.querySelectorAll(".quiz-btn").forEach(b => b.addEventListener("click", () => openQuizFor(b.dataset.id)));
       grid.querySelectorAll(".lab-btn").forEach(b => b.addEventListener("click", () => sendToLab(b.dataset.id)));
       grid.querySelectorAll(".copy-btn").forEach(b => b.addEventListener("click", () => {
         const found = allLessons().find(x => x.id === b.dataset.id);
@@ -2003,50 +2198,12 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
 
       const pts = Array.isArray(item.points) && item.points.length
         ? item.points
-        : ["Baca kode contoh lalu coba ubah nilai di Code Lab.", "Jawab soal ABC & esai lalu tekan Materi Selesai."];
+        : ["Baca kode contoh lalu coba ubah nilai di Code Lab."];
       document.getElementById("mPoints").innerHTML = pts.map(p => `<li>${fmtText(p)}</li>`).join("");
 
       document.getElementById("mTip").textContent = item.tip || "Coba modifikasi nilai di Code Lab untuk melihat perbedaannya.";
       document.getElementById("mFile").textContent = item.file;
       document.getElementById("mCode").innerHTML = hiCode(item.code);
-
-      const abc = item.abc || {
-        q: "ABC: Langkah pertama yang baik saat mempelajari materi ini adalah...",
-        opts: ["A. Memahami konsep dasar", "B. Menghafal tanpa mencoba", "C. Mengabaikan error", "D. Menutup editor"],
-        ans: 0
-      };
-      const esai = item.esai || {
-        q: "Esai: Tuliskan ringkasan singkat dari materi ini dengan bahasamu sendiri.",
-        keys: ["materi", "kode", "konsep", "fungsi"],
-        hint: "Jelaskan inti materi dan contoh penggunaannya."
-      };
-
-      const savedAns = answerMap[item.id] || { abc: null, esai: "" };
-      document.getElementById("qAbcPrompt").textContent = abc.q;
-      document.getElementById("qAbcOptions").innerHTML = abc.opts.map((opt, idx) => `
-        <label class="abc-opt">
-          <input type="radio" name="abcChoice" value="${idx}" ${savedAns.abc === idx ? "checked" : ""} />
-          <span>${esc(opt)}</span>
-        </label>
-      `).join("");
-
-      document.getElementById("qEsaiPrompt").textContent = esai.q;
-      document.getElementById("qEsaiInput").value = savedAns.esai || "";
-      document.getElementById("qEsaiHint").textContent = "Petunjuk: " + esai.hint;
-
-      const isDone = doneList.includes(item.id);
-      const sc = scoreMap[item.id];
-      const banner = document.getElementById("mScoreBanner");
-
-      if (isDone && sc) {
-        banner.innerHTML = `<strong>Materi Selesai</strong> — Nilai Akhir: <strong>${sc.total}/100</strong> (ABC: ${sc.abcScore}/50 • Esai: ${sc.esaiScore}/50). Kamu bisa mengubah jawaban lalu klik tombol di bawah untuk menghitung ulang.`;
-        banner.classList.add("show");
-        document.getElementById("mDoneBtn").textContent = "✓ Perbarui Nilai & Materi Selesai";
-      } else {
-        banner.textContent = "";
-        banner.classList.remove("show");
-        document.getElementById("mDoneBtn").textContent = "✓ Materi Selesai & Hitung Nilai";
-      }
 
       document.getElementById("detailModal").classList.add("open");
     }
@@ -2059,32 +2216,10 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       }
     });
 
-    document.getElementById("mDoneBtn").addEventListener("click", () => {
+    document.getElementById("mGoQuizBtn").addEventListener("click", () => {
       if (!modalTarget) return;
-      const checked = document.querySelector('input[name="abcChoice"]:checked');
-      const abcVal = checked ? Number(checked.value) : null;
-      const esaiVal = document.getElementById("qEsaiInput").value.trim();
-
-      if (abcVal === null && !esaiVal) {
-        notify("Jawab soal ABC atau esai dulu ya");
-        return;
-      }
-
-      answerMap[modalTarget.id] = { abc: abcVal, esai: esaiVal };
-      const res = gradeLesson(modalTarget, abcVal, esaiVal);
-      scoreMap[modalTarget.id] = { abcScore: res.abcScore, esaiScore: res.esaiScore, total: res.total };
-
-      if (!doneList.includes(modalTarget.id)) {
-        doneList.push(modalTarget.id);
-      }
-
-      localStorage.setItem("rk_v7_done", JSON.stringify(doneList));
-      localStorage.setItem("rk_v7_scores", JSON.stringify(scoreMap));
-      localStorage.setItem("rk_v7_answers", JSON.stringify(answerMap));
-
-      openLessonModal(modalTarget.id);
-      renderLessons();
-      notify(`Materi selesai! Nilai: ${res.total}/100`);
+      document.getElementById("detailModal").classList.remove("open");
+      openQuizFor(modalTarget.id);
     });
 
     document.getElementById("mOpenLabBtn").addEventListener("click", () => {
@@ -2093,13 +2228,71 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       sendToLab(modalTarget.id);
     });
 
+    /* Event Ruang Latihan ABC + Esai */
+    document.getElementById("ujianLessonSelect").addEventListener("change", e => {
+      selectedQuizId = e.target.value;
+      renderUjianPanel();
+    });
+
+    document.getElementById("ujianReadMateriBtn").addEventListener("click", () => {
+      openLessonModal(selectedQuizId);
+    });
+
+    document.querySelectorAll("#ujianSubtabs .subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ujianSubtabs .subtab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ujianTabMode = btn.dataset.tab;
+        renderUjianPanel();
+      });
+    });
+
+    document.getElementById("nextToEsaiBtn").addEventListener("click", () => {
+      document.querySelectorAll("#ujianSubtabs .subtab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === "esai");
+      });
+      ujianTabMode = "esai";
+      renderUjianPanel();
+    });
+
+    document.getElementById("ujianDoneBtn").addEventListener("click", () => {
+      const item = allLessons().find(x => x.id === selectedQuizId);
+      if (!item) return;
+
+      const checked = document.querySelector('input[name="ujianAbcChoice"]:checked');
+      const abcVal = checked ? Number(checked.value) : null;
+      const esaiVal = document.getElementById("ujianEsaiInput").value.trim();
+
+      if (abcVal === null && !esaiVal) {
+        notify("Isi dulu soal ABC atau Esai ya");
+        return;
+      }
+
+      answerMap[item.id] = { abc: abcVal, esai: esaiVal };
+      const res = gradeLesson(item, abcVal, esaiVal);
+      scoreMap[item.id] = { abcScore: res.abcScore, esaiScore: res.esaiScore, total: res.total };
+
+      if (!doneList.includes(item.id)) {
+        doneList.push(item.id);
+      }
+
+      localStorage.setItem("rk_v8_done", JSON.stringify(doneList));
+      localStorage.setItem("rk_v8_scores", JSON.stringify(scoreMap));
+      localStorage.setItem("rk_v8_answers", JSON.stringify(answerMap));
+
+      renderUjianPanel();
+      renderLessons();
+      notify(`Materi selesai! Nilai: ${res.total}/100`);
+    });
+
     document.getElementById("resetScoresBtn").addEventListener("click", () => {
       doneList = [];
       scoreMap = {};
       answerMap = {};
-      localStorage.setItem("rk_v7_done", "[]");
-      localStorage.setItem("rk_v7_scores", "{}");
-      localStorage.setItem("rk_v7_answers", "{}");
+      localStorage.setItem("rk_v8_done", "[]");
+      localStorage.setItem("rk_v8_scores", "{}");
+      localStorage.setItem("rk_v8_answers", "{}");
+      renderUjianPanel();
       renderLessons();
       notify("Semua nilai dan status selesai direset");
     });
@@ -2128,8 +2321,9 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       if (!title || !summary || !code) return;
 
       const isPy = track === "python";
+      const newId = "cus-" + Date.now();
       customList.unshift({
-        id: "cus-" + Date.now(),
+        id: newId,
         track,
         isCustom: true,
         badge: track.toUpperCase() + " KUSTOM",
@@ -2141,19 +2335,20 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
         mode: isPy ? "python" : "web",
         code,
         abc: {
-          q: `ABC: Apa inti dari materi "${title}"?`,
+          q: `Apa inti dari materi "${title}"?`,
           opts: ["A. Memahami konsep dan cara kerjanya", "B. Menghafal tanpa praktik", "C. Mengabaikan struktur", "D. Tidak perlu diuji"],
           ans: 0
         },
         esai: {
-          q: `Esai: Jelaskan kembali "${title}" dengan bahasamu sendiri.`,
+          q: `Jelaskan kembali "${title}" dengan bahasamu sendiri.`,
           keys: ["kode", "fungsi", "cara", "kerja", "hasil", "data"],
           hint: "Sebutkan fungsi utama dan contoh penerapannya."
         }
       });
-      localStorage.setItem("rk_v7_custom", JSON.stringify(customList));
+      localStorage.setItem("rk_v8_custom", JSON.stringify(customList));
       e.target.reset();
       toggleMakeModal(false);
+      renderUjianPanel();
       renderLessons();
       notify("Kartu baru ditambahkan");
     });
@@ -2901,12 +3096,13 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
     window.addEventListener("resize", () => drawStage(vidProg));
 
     document.getElementById("heroSnippet").innerHTML = hiCode(
-`1. Materi Terpisah: HTML, CSS, JS, Python
-2. Tingkat Bertahap: Dasar -> Menengah -> Rumit
-3. Latihan: Soal ABC (50 poin) + Esai (50 poin)
+`1. Kartu Materi: Fokus bacaan & contoh kode
+2. Tombol ABC + Esai: Latihan soal terpisah
+3. Tab ABC & Tab Esai: Dikerjakan terpisah
 4. Klik "Materi Selesai" -> Nilai tampil otomatis`
     );
 
+    renderUjianPanel();
     renderLessons();
     renderEpisodes();
     drawStage(0);
