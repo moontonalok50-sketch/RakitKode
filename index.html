@@ -10,9 +10,8 @@
   <style>
     :root {
       --bg-ink: #06080d;
-      --bg-surface: rgba(16, 22, 34, 0.58);
-      --glass-line: rgba(255, 255, 255, 0.11);
-      --glass-line-bright: rgba(255, 255, 255, 0.24);
+      --glass-line: rgba(255, 255, 255, 0.12);
+      --glass-line-bright: rgba(255, 255, 255, 0.25);
       --text-primary: #f4f7fb;
       --text-secondary: #9aa7bd;
       --accent-sky: #4cc9f0;
@@ -46,7 +45,7 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Atmospheric Liquid Background */
+    /* Ambient Glow & Grain */
     .atmosphere {
       position: fixed;
       inset: 0;
@@ -68,7 +67,7 @@
       height: 540px;
       top: -140px;
       left: -120px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.32), transparent 72%);
+      background: radial-gradient(circle, rgba(76, 201, 240, 0.32), transparent 72%);
     }
 
     .blob-b {
@@ -85,7 +84,7 @@
       height: 440px;
       top: 42%;
       left: 52%;
-      background: radial-gradient(circle, rgba(167, 139, 250, 0.18), transparent 72%);
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.18), transparent 72%);
       animation-delay: -14s;
     }
 
@@ -104,10 +103,10 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Liquid Glass Card with Specular Highlight */
+    /* Translucent Glass Surface */
     .liquid-glass {
       position: relative;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.075), rgba(14, 20, 32, 0.62));
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(14, 20, 32, 0.6));
       backdrop-filter: blur(22px) saturate(155%);
       -webkit-backdrop-filter: blur(22px) saturate(155%);
       border: 1px solid var(--glass-line);
@@ -126,7 +125,7 @@
       pointer-events: none;
       background: radial-gradient(
         420px circle at var(--gx, 50%) var(--gy, 50%),
-        rgba(255, 255, 255, 0.13),
+        rgba(255, 255, 255, 0.14),
         rgba(76, 201, 240, 0.05) 35%,
         transparent 65%
       );
@@ -142,7 +141,7 @@
       border-color: var(--glass-line-bright);
     }
 
-    /* Floating Pill Nav */
+    /* Navbar */
     .topnav {
       position: sticky;
       top: 16px;
@@ -245,7 +244,7 @@
       padding: 58px 0;
     }
 
-    /* Asymmetric Hero */
+    /* Hero */
     .hero {
       padding: 58px 0 36px;
       display: grid;
@@ -344,7 +343,6 @@
       border-radius: 10px;
     }
 
-    /* Section Headings */
     .sec-top {
       display: flex;
       align-items: flex-end;
@@ -365,7 +363,6 @@
       margin-top: 4px;
     }
 
-    /* Filter Chips */
     .filter-pills {
       display: flex;
       gap: 8px;
@@ -396,7 +393,6 @@
       border-color: rgba(76, 201, 240, 0.5);
     }
 
-    /* Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
@@ -469,14 +465,12 @@
       color: #e2e8f0;
     }
 
-    /* Syntax Tokens */
     .tok-tag { color: #7dd3fc; }
     .tok-str { color: #86efac; }
     .tok-kw  { color: #d8b4fe; font-weight: 600; }
     .tok-com { color: #64748b; font-style: italic; }
     .tok-num { color: #fcd34d; }
 
-    /* Video AI Stage */
     .studio-grid {
       display: grid;
       grid-template-columns: 1.38fr 0.62fr;
@@ -561,7 +555,6 @@
       border-color: rgba(76, 201, 240, 0.45);
     }
 
-    /* Simulation & Lab */
     .sim-layout, .lab-split {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -653,7 +646,6 @@
       white-space: pre-wrap;
     }
 
-    /* Modals & Toast */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -780,13 +772,12 @@
   </header>
 
   <main class="wrap">
-    <!-- Hero -->
     <section class="hero">
       <div class="reveal">
-        <div class="kicker">✦ Edisi Liquid Glass • Belajar Koding Tanpa Kaku</div>
+        <div class="kicker">✦ Belajar Koding & Python Tanpa Kaku</div>
         <h1 class="font-serif-display">Rakit logika dari nol, <em>bukan sekadar hafal sintaks.</em></h1>
         <p>
-          Mulai dari struktur HTML, gaya Liquid Glass, interaksi JavaScript, sampai logika Python—disajikan dengan animasi visual, bedah isi memori langkah demi langkah, dan editor yang bisa langsung kamu otak-atik.
+          Mulai dari struktur HTML, tata letak kaca transparan, interaksi JavaScript, sampai logika Python—disajikan dengan animasi visual, bedah isi memori langkah demi langkah, dan editor yang bisa langsung kamu otak-atik.
         </p>
         <div class="cta-row">
           <a href="#materi" class="btn btn-luminous">Jelajahi Materi</a>
@@ -804,7 +795,6 @@
       </div>
     </section>
 
-    <!-- Materi -->
     <section id="materi">
       <div class="sec-top reveal">
         <div>
@@ -824,7 +814,6 @@
       <div class="cards-grid" id="cardsGrid"></div>
     </section>
 
-    <!-- Video AI -->
     <section id="video-ai">
       <div class="sec-top reveal">
         <div>
@@ -860,7 +849,6 @@
       </div>
     </section>
 
-    <!-- Simulasi -->
     <section id="simulasi">
       <div class="sec-top reveal">
         <div>
@@ -906,7 +894,6 @@
       </div>
     </section>
 
-    <!-- Live Lab -->
     <section id="lab">
       <div class="sec-top reveal">
         <div>
@@ -939,7 +926,6 @@
     </section>
   </main>
 
-  <!-- Modal Detail -->
   <div class="modal-bg" id="detailModal">
     <div class="liquid-glass modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -963,7 +949,6 @@
     </div>
   </div>
 
-  <!-- Modal Buat Kartu -->
   <div class="modal-bg" id="makeModal">
     <div class="liquid-glass modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
@@ -1082,8 +1067,8 @@
       {
         id: "css-kaca",
         track: "web",
-        badge: "CSS GLASS",
-        title: "2. Tata Letak Grid & Kaca Transparan",
+        badge: "CSS GRID",
+        title: "2. Tata Letak Grid & Permukaan Kaca",
         summary: "Pakai `display: grid` dan `backdrop-filter: blur(16px)` supaya elemen terlihat melayang lembut di atas latar gradasi.",
         tip: "Jangan beri blur terlalu ekstrem—kisaran `12px` sampai `22px` sudah cukup memberi kedalaman tanpa membuat teks kabur.",
         file: "kaca_grid.html",
@@ -1376,9 +1361,6 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       notify("Kartu baru ditambahkan");
     });
 
-    /* ============================================================
-       SUARA LEBIH LUWES (TIDAK TERBURU-BURU & BISA PILIH GAYA)
-       ============================================================ */
     const EPISODES = [
       {
         id: "ep-dom",
@@ -1483,7 +1465,6 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
     let playingVid = false;
     let vidProg = 0;
     let spokenBeat = -1;
-    // "soft" = suara lebih pelan & tenang, "clear" = jelas, "off" = diam
     let voiceStyle = "soft";
     let vidRaf = null;
     let lastTs = 0;
@@ -1492,7 +1473,6 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
     function pickBestVoice() {
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      // Prioritaskan suara bahasa Indonesia yang terdengar paling halus/alami
       return (
         voices.find(v => /id/i.test(v.lang) && /(natural|google|damayanti|ardika|gadis)/i.test(v.name)) ||
         voices.find(v => /id/i.test(v.lang)) ||
@@ -1503,7 +1483,6 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
     function speakNatural(text) {
       if (voiceStyle === "off" || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      // Pecah per kalimat agar ada jeda napas alami
       const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
       const chosenVoice = pickBestVoice();
 
@@ -1512,16 +1491,15 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
         u.lang = "id-ID";
         if (chosenVoice) u.voice = chosenVoice;
         if (voiceStyle === "soft") {
-          u.rate = 0.9;     // Lebih santai, tidak terburu-buru
-          u.pitch = 1.04;   // Sedikit hangat, tidak datar seperti robot
-          u.volume = 0.78;  // Lebih lembut di telinga
+          u.rate = 0.9;
+          u.pitch = 1.04;
+          u.volume = 0.78;
         } else {
           u.rate = 0.96;
           u.pitch = 1.02;
           u.volume = 0.92;
         }
         if (i > 0) {
-          // Sedikit jeda antar kalimat
           setTimeout(() => {
             if (playingVid && voiceStyle !== "off") window.speechSynthesis.speak(u);
           }, i * 160);
@@ -1560,14 +1538,12 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       const w = canvas.width;
       const h = canvas.height;
 
-      // Soft atmospheric canvas
       const grad = ctx.createLinearGradient(0, 0, w, h);
       grad.addColorStop(0, "#070b14");
       grad.addColorStop(1, "#0d1424");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle glow
       const glow = ctx.createRadialGradient(w * 0.25, h * 0.2, 10, w * 0.25, h * 0.2, 260);
       glow.addColorStop(0, "rgba(76, 201, 240, 0.14)");
       glow.addColorStop(1, "transparent");
@@ -1593,7 +1569,6 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       ctx.font = "700 22px 'Fraunces', serif";
       ctx.fillText(curEp.title, 28, 70);
 
-      // Left code card
       ctx.fillStyle = "rgba(6, 9, 17, 0.85)";
       ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
       ctx.lineWidth = 1.5;
@@ -1614,14 +1589,12 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
         ctx.fillText(line.slice(0, take), 48, 136 + i * 36);
       });
 
-      // Gentle breathing wave at bottom of code card
       for (let b = 0; b < 12; b++) {
         const barH = playingVid ? (6 + Math.abs(Math.sin(p * 32 + b * 0.65)) * 16) : 5;
         ctx.fillStyle = "rgba(76, 201, 240, 0.55)";
         ctx.fillRect(48 + b * 10, 305 - barH, 5, barH);
       }
 
-      // Right state cards
       beat.cards.forEach((c, i) => {
         const ease = Math.min(1, localP * 2.2);
         const x = 438 + (1 - ease) * 24;
@@ -1757,9 +1730,6 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       playVid();
     });
 
-    /* ============================================================
-       SIMULASI LANGKAH DEMI LANGKAH
-       ============================================================ */
     const SIMS = {
       loop: {
         file: "tabungan.py",
@@ -1892,9 +1862,6 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       });
     });
 
-    /* ============================================================
-       CODE LAB
-       ============================================================ */
     let labMode = "web";
     let labBackup = LESSONS[0].code;
 
@@ -2004,7 +1971,6 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       runLabNow();
     });
 
-    /* Pointer specular glow & reveal */
     document.addEventListener("mousemove", e => {
       document.querySelectorAll(".liquid-glass").forEach(el => {
         const r = el.getBoundingClientRect();
