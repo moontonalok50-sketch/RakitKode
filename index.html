@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RakitKode — Materi Bertahap &amp; Ujian ABC + Esai Langsung</title>
+  <title>RakitKode — Materi Bertahap &amp; Ujian ABC + Esai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,24 +21,26 @@
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       background: var(--bg-ink);
       color: var(--text-primary);
-      line-height: 1.7;
-      overflow-x: hidden;
+      line-height: 1.65;
       min-height: 100vh;
     }
 
     .font-serif-display {
       font-family: 'Fraunces', Georgia, serif;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
 
     code, pre, textarea.code-input, .mono {
@@ -63,16 +65,16 @@
     }
 
     .blob-a {
-      width: 540px;
-      height: 540px;
+      width: 520px;
+      height: 520px;
       top: -140px;
       left: -120px;
-      background: radial-gradient(circle, rgba(76, 201, 240, 0.32), transparent 72%);
+      background: radial-gradient(circle, rgba(76, 201, 240, 0.3), transparent 72%);
     }
 
     .blob-b {
-      width: 560px;
-      height: 560px;
+      width: 520px;
+      height: 520px;
       bottom: -160px;
       right: -110px;
       background: radial-gradient(circle, rgba(245, 158, 11, 0.2), transparent 72%);
@@ -80,18 +82,18 @@
     }
 
     .blob-c {
-      width: 440px;
-      height: 440px;
+      width: 420px;
+      height: 420px;
       top: 42%;
-      left: 52%;
+      left: 50%;
       background: radial-gradient(circle, rgba(192, 132, 252, 0.18), transparent 72%);
       animation-delay: -14s;
     }
 
     @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(35px, -25px) scale(1.06); }
-      100% { transform: translate(-25px, 32px) scale(0.96); }
+      50% { transform: translate(30px, -20px) scale(1.05); }
+      100% { transform: translate(-20px, 28px) scale(0.96); }
     }
 
     .grain {
@@ -99,73 +101,65 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      opacity: 0.038;
+      opacity: 0.035;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* Translucent Glass Surface */
     .liquid-glass {
       position: relative;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(14, 20, 32, 0.62));
+      width: 100%;
+      min-width: 0;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(14, 20, 32, 0.65));
       backdrop-filter: blur(22px) saturate(155%);
       -webkit-backdrop-filter: blur(22px) saturate(155%);
       border: 1px solid var(--glass-line);
-      border-radius: 24px;
+      border-radius: 22px;
       box-shadow:
-        0 24px 60px -24px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
-      transition: transform 0.4s var(--spring), border-color 0.3s ease, box-shadow 0.4s ease;
-    }
-
-    .liquid-glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: radial-gradient(
-        420px circle at var(--gx, 50%) var(--gy, 50%),
-        rgba(255, 255, 255, 0.14),
-        rgba(76, 201, 240, 0.05) 35%,
-        transparent 65%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .liquid-glass:hover::before {
-      opacity: 1;
+        0 20px 50px -22px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.35s var(--spring), border-color 0.25s ease;
     }
 
     .liquid-glass:hover {
       border-color: var(--glass-line-bright);
     }
 
-    /* Navbar */
-    .topnav {
-      position: sticky;
-      top: 12px;
-      z-index: 60;
+    /* Shell Wrapper agar kiri-kanan selalu simetris */
+    .shell {
+      width: 100%;
       max-width: 1140px;
-      margin: 12px auto 0;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(10, 14, 23, 0.86);
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Navbar */
+    .topnav-wrap {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      padding-top: 10px;
+    }
+
+    .topnav {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 22px;
+      background: rgba(10, 14, 23, 0.9);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.8);
     }
 
     .brand-mark {
       display: flex;
       align-items: center;
       gap: 8px;
-      text-decoration: none;
       color: #fff;
       font-weight: 800;
       font-size: 1rem;
@@ -174,42 +168,38 @@
     }
 
     .brand-gem {
-      width: 32px;
-      height: 32px;
-      border-radius: 11px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
       background: linear-gradient(135deg, rgba(76, 201, 240, 0.25), rgba(74, 222, 128, 0.22));
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: var(--accent-sky);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .nav-group::-webkit-scrollbar {
-      display: none;
+      gap: 6px;
     }
 
     .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       color: var(--text-secondary);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
+      padding: 7px 12px;
+      border-radius: 12px;
       white-space: nowrap;
-      flex-shrink: 0;
-      border: 1px solid transparent;
-      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
       cursor: pointer;
       font-family: inherit;
       transition: all 0.2s ease;
@@ -217,12 +207,13 @@
 
     .nav-tab:hover {
       color: #fff;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
     }
 
     .nav-tab.active {
       color: #041017;
-      background: linear-gradient(135deg, rgba(76, 201, 240, 0.92), rgba(74, 222, 128, 0.9));
+      background: linear-gradient(135deg, rgba(76, 201, 240, 0.94), rgba(74, 222, 128, 0.92));
+      border-color: transparent;
     }
 
     .nav-tab.quiz-tab-nav {
@@ -237,22 +228,22 @@
     }
 
     .xp-badge {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(74, 222, 128, 0.09);
-      border: 1px solid rgba(74, 222, 128, 0.24);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.26);
       color: var(--accent-mint);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .xp-track {
-      width: 44px;
+      width: 42px;
       height: 5px;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.12);
@@ -266,16 +257,15 @@
       transition: width 0.5s var(--spring);
     }
 
-    .wrap {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 20px 60px;
+    main.shell {
+      padding-bottom: 64px;
     }
 
     /* Views (Halaman Terpisah) */
     .view-panel {
       display: none;
-      padding-top: 28px;
+      padding-top: 22px;
+      width: 100%;
     }
 
     .view-panel.active {
@@ -284,31 +274,38 @@
 
     /* Hero */
     .hero {
-      padding: 20px 0 34px;
+      padding: 8px 0 28px;
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 30px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 22px;
       align-items: center;
+      width: 100%;
+    }
+
+    .hero > div {
+      min-width: 0;
+      width: 100%;
     }
 
     .kicker {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       background: rgba(245, 158, 11, 0.1);
       border: 1px solid rgba(245, 158, 11, 0.26);
       color: #fcd34d;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      max-width: 100%;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
-      line-height: 1.1;
-      margin-bottom: 16px;
+      font-size: clamp(1.95rem, 4.2vw, 3.2rem);
+      line-height: 1.12;
+      margin-bottom: 14px;
       color: #fff;
     }
 
@@ -321,76 +318,64 @@
 
     .hero p {
       color: var(--text-secondary);
-      font-size: 0.98rem;
-      max-width: 55ch;
-      margin-bottom: 22px;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
     }
 
     .cta-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      flex-wrap: wrap;
+      width: 100%;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
+      text-align: center;
+      gap: 7px;
+      padding: 11px 14px;
       border-radius: 14px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       border: 1px solid transparent;
-      transition: transform 0.25s var(--spring), background 0.22s ease, box-shadow 0.25s ease, border-color 0.22s ease;
+      transition: transform 0.22s var(--spring), background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
     .btn-luminous {
-      background: linear-gradient(135deg, rgba(76, 201, 240, 0.92), rgba(74, 222, 128, 0.9));
+      background: linear-gradient(135deg, rgba(76, 201, 240, 0.94), rgba(74, 222, 128, 0.92));
       color: #041017;
-      box-shadow: 0 12px 28px -10px rgba(76, 201, 240, 0.55);
-    }
-
-    .btn-luminous:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 34px -10px rgba(76, 201, 240, 0.72);
+      box-shadow: 0 10px 24px -10px rgba(76, 201, 240, 0.55);
     }
 
     .btn-accent-lilac {
       background: linear-gradient(135deg, rgba(192, 132, 252, 0.26), rgba(76, 201, 240, 0.22));
       color: #f3e8ff;
       border-color: rgba(192, 132, 252, 0.48);
-      box-shadow: 0 12px 26px -12px rgba(192, 132, 252, 0.45);
-    }
-
-    .btn-accent-lilac:hover {
-      transform: translateY(-2px);
-      border-color: rgba(192, 132, 252, 0.75);
-      background: linear-gradient(135deg, rgba(192, 132, 252, 0.36), rgba(76, 201, 240, 0.3));
     }
 
     .btn-frosted {
-      background: rgba(255, 255, 255, 0.055);
+      background: rgba(255, 255, 255, 0.06);
       color: #f8fafc;
       border-color: rgba(255, 255, 255, 0.14);
     }
 
     .btn-frosted:hover {
       background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(255, 255, 255, 0.25);
-      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.24);
     }
 
     .btn-sm {
-      padding: 7px 13px;
-      font-size: 0.8rem;
+      padding: 7px 12px;
+      font-size: 0.79rem;
       border-radius: 10px;
     }
 
@@ -398,19 +383,20 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      width: 100%;
     }
 
     .sec-top h2 {
-      font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+      font-size: clamp(1.5rem, 2.7vw, 2.1rem);
       color: #fff;
     }
 
     .sec-top p {
       color: var(--text-secondary);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       margin-top: 4px;
     }
 
@@ -418,17 +404,18 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      width: 100%;
     }
 
     .pill-btn {
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.045);
       color: var(--text-secondary);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -446,43 +433,64 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+      width: 100%;
     }
 
     .card-item {
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
       cursor: pointer;
     }
 
-    .card-item:hover {
-      transform: translateY(-4px);
-    }
-
     .card-item.done-card {
-      border-color: rgba(74, 222, 128, 0.42);
+      border-color: rgba(74, 222, 128, 0.45);
     }
 
     .score-chip {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(74, 222, 128, 0.15);
       color: #86efac;
       border: 1px solid rgba(74, 222, 128, 0.35);
+      white-space: nowrap;
+    }
+
+    .status-chip-pending {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      white-space: nowrap;
+    }
+
+    .status-chip-partial {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      white-space: nowrap;
     }
 
     .badge-pill {
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .b-html { background: rgba(76, 201, 240, 0.15); color: #7dd3fc; border: 1px solid rgba(76, 201, 240, 0.28); }
@@ -502,10 +510,11 @@
     }
 
     .code-shell {
-      background: rgba(5, 8, 14, 0.88);
+      background: rgba(5, 8, 14, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 15px;
+      border-radius: 14px;
       overflow: hidden;
+      width: 100%;
     }
 
     .code-bar {
@@ -513,19 +522,27 @@
       align-items: center;
       justify-content: space-between;
       padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(255, 255, 255, 0.03);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
     }
 
     .code-area {
       padding: 12px 14px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       line-height: 1.56;
       max-height: 175px;
       overflow: auto;
       color: #e2e8f0;
+    }
+
+    .hero-code-wrap {
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: none;
+      background: transparent;
+      padding: 0;
     }
 
     .tok-tag { color: #7dd3fc; }
@@ -534,19 +551,21 @@
     .tok-com { color: #64748b; font-style: italic; }
     .tok-num { color: #fcd34d; }
 
-    /* Halaman Ujian ABC + Esai (Semua Soal Langsung Tampil Tanpa Dropdown) */
+    /* Halaman Ujian ABC + Esai */
     .ujian-mode-tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-      flex-wrap: wrap;
       margin-bottom: 16px;
+      width: 100%;
     }
 
     .mode-tab-btn {
-      padding: 10px 16px;
-      border-radius: 14px;
-      font-size: 0.85rem;
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
       font-weight: 700;
+      text-align: center;
       background: rgba(255, 255, 255, 0.045);
       color: var(--text-secondary);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -564,23 +583,25 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      width: 100%;
     }
 
     .soal-card {
-      padding: 20px;
+      padding: 18px;
+      width: 100%;
     }
 
     .abc-opt {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 10px 13px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.09);
       margin-top: 8px;
       cursor: pointer;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       color: #e2e8f0;
       transition: background 0.18s ease, border-color 0.18s ease;
     }
@@ -593,47 +614,65 @@
     .abc-opt input {
       margin-top: 3px;
       accent-color: var(--accent-sky);
+      flex-shrink: 0;
     }
 
-    .sticky-submit-bar {
-      position: sticky;
-      bottom: 14px;
-      z-index: 45;
+    /* Kotak Akhir Ujian (Tombol Materi Selesai & Hitung Nilai muncul saat semua materi selesai) */
+    .ujian-finish-box {
       margin-top: 20px;
-      padding: 14px 18px;
-      border-radius: 18px;
+      padding: 20px;
+      border-radius: 20px;
       background: rgba(10, 15, 26, 0.92);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(74, 222, 128, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85);
+      width: 100%;
+    }
+
+    .ujian-finish-box.all-ready {
+      border-color: rgba(74, 222, 128, 0.5);
+      background: linear-gradient(155deg, rgba(74, 222, 128, 0.12), rgba(10, 15, 26, 0.94));
+    }
+
+    .finish-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .finish-track-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-sky), var(--accent-mint));
+      transition: width 0.35s var(--spring);
     }
 
     /* Nilai Rekap Section */
     .nilai-box {
-      padding: 22px;
+      padding: 20px;
     }
 
     .nilai-summary-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
       margin-bottom: 18px;
+      width: 100%;
     }
 
     .stat-card {
-      padding: 14px 16px;
-      border-radius: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.09);
+      min-width: 0;
     }
 
     .stat-val {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: #fff;
       margin-top: 2px;
@@ -641,14 +680,15 @@
 
     .nilai-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 12px;
+      width: 100%;
     }
 
     .nilai-item {
       padding: 14px 16px;
       border-radius: 15px;
-      background: rgba(6, 10, 18, 0.82);
+      background: rgba(6, 10, 18, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.09);
       display: flex;
       justify-content: space-between;
@@ -659,31 +699,36 @@
     /* Studio Video */
     .studio-grid {
       display: grid;
-      grid-template-columns: 1.38fr 0.62fr;
-      gap: 20px;
-      padding: 22px;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .studio-grid > div {
+      min-width: 0;
     }
 
     .stage-frame {
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.1);
       background: #060911;
+      width: 100%;
     }
 
     #aiCanvas {
       width: 100%;
-      height: 390px;
+      height: 380px;
       display: block;
     }
 
     .caption-strip {
-      padding: 13px 16px;
+      padding: 12px 14px;
       background: rgba(12, 17, 29, 0.92);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #f1f5f9;
-      min-height: 62px;
+      min-height: 58px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -693,15 +738,15 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 9px;
-      padding: 11px 16px;
+      gap: 8px;
+      padding: 10px 14px;
       background: rgba(255, 255, 255, 0.02);
       border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
 
     .scrubber {
       flex: 1;
-      min-width: 110px;
+      min-width: 90px;
       height: 6px;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.12);
@@ -722,18 +767,14 @@
     }
 
     .episode-btn {
-      padding: 13px 15px;
-      border-radius: 15px;
+      padding: 12px 14px;
+      border-radius: 14px;
       text-align: left;
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-primary);
       cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .episode-btn:hover {
-      background: rgba(255, 255, 255, 0.075);
+      transition: all 0.2s ease;
     }
 
     .episode-btn.active {
@@ -743,32 +784,36 @@
 
     .sim-layout, .lab-split {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-      padding: 22px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .sim-layout > div, .lab-split > div {
+      min-width: 0;
     }
 
     .lab-split {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       margin-top: 14px;
       padding: 0;
     }
 
     .line-list {
-      background: rgba(5, 8, 14, 0.88);
+      background: rgba(5, 8, 14, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 15px;
+      border-radius: 14px;
       padding: 10px 0;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
+      overflow-x: auto;
     }
 
     .code-row {
       display: flex;
       gap: 12px;
-      padding: 5px 16px;
+      padding: 5px 14px;
       border-left: 3px solid transparent;
-      transition: background 0.2s ease;
     }
 
     .code-row.active {
@@ -781,11 +826,12 @@
       width: 20px;
       text-align: right;
       user-select: none;
+      flex-shrink: 0;
     }
 
     .mem-slots {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -793,19 +839,19 @@
     .mem-slot {
       background: rgba(10, 15, 26, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 13px;
+      border-radius: 12px;
       padding: 10px 12px;
     }
 
     textarea.code-input {
       width: 100%;
-      height: 315px;
-      background: rgba(5, 8, 14, 0.9);
+      height: 300px;
+      background: rgba(5, 8, 14, 0.92);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 14px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       line-height: 1.56;
       resize: vertical;
       outline: none;
@@ -817,8 +863,8 @@
 
     .preview-box, .console-box {
       width: 100%;
-      height: 315px;
-      border-radius: 16px;
+      height: 300px;
+      border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.1);
       background: #080d18;
     }
@@ -826,23 +872,23 @@
     .console-box {
       padding: 14px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--accent-mint);
       overflow-y: auto;
       white-space: pre-wrap;
     }
 
-    /* Modal Baca Materi (Murni Materi, Tanpa Soal Tercampur) */
+    /* Modal Baca Materi */
     .modal-bg {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(3, 6, 12, 0.82);
+      background: rgba(3, 6, 12, 0.84);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .modal-bg.open {
@@ -851,10 +897,10 @@
 
     .modal-box {
       width: 100%;
-      max-width: 680px;
+      max-width: 660px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 24px;
+      padding: 22px;
     }
 
     .notes-list {
@@ -870,7 +916,7 @@
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: #e2e8f0;
     }
 
@@ -882,19 +928,20 @@
     }
 
     .field label {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-secondary);
     }
 
     .input-ctrl {
-      background: rgba(6, 9, 17, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      width: 100%;
+      background: rgba(6, 9, 17, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 12px;
-      padding: 10px 13px;
+      padding: 10px 12px;
       color: #fff;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
     .input-ctrl:focus {
@@ -904,57 +951,68 @@
 
     .toast-msg {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
       z-index: 120;
-      padding: 12px 18px;
+      padding: 11px 18px;
       border-radius: 14px;
-      background: rgba(14, 20, 34, 0.94);
+      background: rgba(14, 20, 34, 0.96);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(76, 201, 240, 0.4);
+      border: 1px solid rgba(76, 201, 240, 0.45);
       color: #fff;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       opacity: 0;
-      transform: translateY(16px);
       pointer-events: none;
-      transition: all 0.3s var(--spring);
+      white-space: nowrap;
+      transition: all 0.28s var(--spring);
     }
 
     .toast-msg.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(-50%) translateY(0);
     }
 
     @media (max-width: 900px) {
       .hero, .studio-grid, .sim-layout, .lab-split {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       #aiCanvas {
-        height: 430px;
+        height: 410px;
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .topnav {
         flex-wrap: wrap;
-        row-gap: 8px;
+        row-gap: 10px;
         padding: 10px 12px;
-        border-radius: 22px;
       }
 
+      /* 6 tab navbar dibuat grid 3x2 simetris agar tidak kepotong */
       .nav-group {
         order: 3;
         width: 100%;
-        justify-content: space-between;
-        padding-top: 6px;
-        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
       }
 
-      .cta-row .btn {
-        flex: 1 1 auto;
-        padding: 10px 14px;
-        font-size: 0.84rem;
+      .nav-tab {
+        padding: 7px 6px;
+        font-size: 0.77rem;
+      }
+
+      .nilai-summary-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .stat-val {
+        font-size: 1.15rem;
       }
     }
   </style>
@@ -968,28 +1026,30 @@
   </div>
   <div class="grain"></div>
 
-  <header class="topnav">
-    <div class="brand-mark" data-view-target="materi">
-      <span class="brand-gem">rk</span>
-      <span>RakitKode</span>
-    </div>
+  <div class="topnav-wrap shell">
+    <header class="topnav">
+      <div class="brand-mark" data-view-target="materi">
+        <span class="brand-gem">rk</span>
+        <span>RakitKode</span>
+      </div>
 
-    <nav class="nav-group" id="mainNavTabs">
-      <button type="button" class="nav-tab active" data-view="materi">Materi</button>
-      <button type="button" class="nav-tab quiz-tab-nav" data-view="ujian">ABC + Esai</button>
-      <button type="button" class="nav-tab" data-view="nilai">Nilai</button>
-      <button type="button" class="nav-tab" data-view="video">Video AI</button>
-      <button type="button" class="nav-tab" data-view="simulasi">Simulasi</button>
-      <button type="button" class="nav-tab" data-view="lab">Code Lab</button>
-    </nav>
+      <nav class="nav-group" id="mainNavTabs">
+        <button type="button" class="nav-tab active" data-view="materi">Materi</button>
+        <button type="button" class="nav-tab quiz-tab-nav" data-view="ujian">ABC + Esai</button>
+        <button type="button" class="nav-tab" data-view="nilai">Nilai</button>
+        <button type="button" class="nav-tab" data-view="video">Video AI</button>
+        <button type="button" class="nav-tab" data-view="simulasi">Simulasi</button>
+        <button type="button" class="nav-tab" data-view="lab">Code Lab</button>
+      </nav>
 
-    <div class="xp-badge">
-      <span id="xpLabel">0/17 Selesai</span>
-      <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
-    </div>
-  </header>
+      <div class="xp-badge">
+        <span id="xpLabel">0/17 Selesai</span>
+        <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+    </header>
+  </div>
 
-  <main class="wrap">
+  <main class="shell">
     <!-- ==================== HALAMAN 1: MATERI SAJA ==================== -->
     <div class="view-panel active" id="view-materi">
       <section class="hero">
@@ -1007,12 +1067,12 @@
           </div>
         </div>
 
-        <div class="liquid-glass" style="padding: 22px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <span class="mono" style="font-size:0.78rem; color:var(--text-secondary);">alur_belajar_terpisah.txt</span>
+        <div class="liquid-glass" style="padding: 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+            <span class="mono" style="font-size:0.76rem; color:var(--text-secondary);">alur_belajar_terpisah.txt</span>
             <span class="badge-pill b-css">MATERI ≠ SOAL</span>
           </div>
-          <pre class="code-area" style="max-height:none; background:transparent; padding:0;"><code id="heroSnippet"></code></pre>
+          <pre class="code-area hero-code-wrap"><code id="heroSnippet"></code></pre>
         </div>
       </section>
 
@@ -1041,19 +1101,19 @@
       </section>
     </div>
 
-    <!-- ==================== HALAMAN 2: ABC + ESAI (LANGSUNG TAMPIL SEMUA, TANPA PILIH SATU-SATU) ==================== -->
+    <!-- ==================== HALAMAN 2: ABC + ESAI ==================== -->
     <div class="view-panel" id="view-ujian">
       <div class="sec-top">
         <div>
           <h2 class="font-serif-display">Latihan Soal ABC &amp; Esai</h2>
-          <p>Semua soal langsung tampil tanpa perlu memilih satu per satu. Kerjakan sesuai yang kamu mau, lalu tekan <strong>Materi Selesai &amp; Hitung Nilai</strong>.</p>
+          <p>Semua soal langsung tampil tanpa perlu memilih satu per satu. Selesaikan semua materi untuk memunculkan tombol <strong>Materi Selesai &amp; Hitung Nilai</strong> di akhir.</p>
         </div>
         <button type="button" class="btn btn-frosted btn-sm" data-view-target="materi">← Kembali ke Materi</button>
       </div>
 
       <!-- Filter Jalur Soal -->
       <div class="filter-pills" id="ujianFilterPills">
-        <button type="button" class="pill-btn active" data-ufilter="all">Semua Materi (17)</button>
+        <button type="button" class="pill-btn active" data-ufilter="all">Semua (17)</button>
         <button type="button" class="pill-btn" data-ufilter="html">HTML</button>
         <button type="button" class="pill-btn" data-ufilter="css">CSS</button>
         <button type="button" class="pill-btn" data-ufilter="js">JavaScript</button>
@@ -1062,19 +1122,28 @@
 
       <!-- Tab Pemisah Tampilan ABC vs Esai -->
       <div class="ujian-mode-tabs" id="ujianModeTabs">
-        <button type="button" class="mode-tab-btn active" data-umode="abc">Soal Pilihan Ganda (ABC)</button>
-        <button type="button" class="mode-tab-btn" data-umode="esai">Soal Esai</button>
-        <button type="button" class="mode-tab-btn" data-umode="keduanya">ABC + Esai Sekaligus</button>
+        <button type="button" class="mode-tab-btn active" data-umode="keduanya">ABC + Esai</button>
+        <button type="button" class="mode-tab-btn" data-umode="abc">Hanya ABC</button>
+        <button type="button" class="mode-tab-btn" data-umode="esai">Hanya Esai</button>
       </div>
 
       <div class="soal-list-stack" id="allQuestionsContainer"></div>
 
-      <div class="sticky-submit-bar">
-        <div style="font-size:0.86rem; color:#e2e8f0;" id="ujianLiveCount">
-          Terjawab: <strong>0</strong> materi siap dinilai
+      <!-- Bagian Akhir setelah menyelesaikan semua materi -->
+      <div class="ujian-finish-box" id="ujianFinishBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:0.94rem; color:#fff;" id="ujianProgressTitle">Progres Penyelesaian Semua Materi</strong>
+          <span class="mono" style="font-size:0.82rem; color:var(--accent-sky);" id="ujianLiveCount">0 / 17 Lengkap</span>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-luminous" id="submitAllUjianBtn">✓ Materi Selesai &amp; Hitung Nilai</button>
+        <div class="finish-track">
+          <div class="finish-track-fill" id="ujianFinishFill"></div>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-secondary);" id="ujianFinishHint">
+          Selesaikan seluruh soal ABC dan Esai di semua materi di atas. Tombol <strong>Materi Selesai &amp; Hitung Nilai</strong> akan muncul otomatis di sini setelah semua materi selesai.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-frosted" id="jumpNextIncompleteBtn">↓ Lanjut ke Materi Belum Selesai</button>
+          <button type="button" class="btn btn-luminous" id="submitAllUjianBtn" style="display:none; width:100%;">✓ Materi Selesai &amp; Hitung Nilai</button>
         </div>
       </div>
     </div>
@@ -1095,15 +1164,15 @@
       <div class="liquid-glass nilai-box">
         <div class="nilai-summary-row">
           <div class="stat-card">
-            <div style="font-size:0.76rem; color:var(--text-secondary);">MATERI SELESAI</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);">MATERI SELESAI</div>
             <div class="stat-val" id="statDoneCount">0 / 17</div>
           </div>
           <div class="stat-card">
-            <div style="font-size:0.76rem; color:var(--text-secondary);">RATA-RATA NILAI</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);">RATA-RATA</div>
             <div class="stat-val" id="statAvgScore" style="color:var(--accent-sky);">0</div>
           </div>
           <div class="stat-card">
-            <div style="font-size:0.76rem; color:var(--text-secondary);">NILAI TERTINGGI</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);">TERTINGGI</div>
             <div class="stat-val" id="statTopScore" style="color:var(--accent-mint);">0</div>
           </div>
         </div>
@@ -1138,7 +1207,7 @@
           </div>
 
           <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-            <input type="text" id="topicInput" class="input-ctrl" style="flex:1; min-width:210px;" placeholder="Bikin animasi topik lain, misal: CSS Grid vs Flexbox..." />
+            <input type="text" id="topicInput" class="input-ctrl" style="flex:1; min-width:200px;" placeholder="Bikin animasi topik lain, misal: CSS Grid vs Flexbox..." />
             <button type="button" class="btn btn-frosted btn-sm" id="makeVidBtn">✦ Rakit Video</button>
           </div>
         </div>
@@ -1206,7 +1275,7 @@
         </div>
       </div>
 
-      <div class="liquid-glass" style="padding:22px;">
+      <div class="liquid-glass" style="padding:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
           <span class="mono" id="labTitle" style="font-size:0.84rem; color:var(--accent-sky);">1_kerangka_html.html</span>
           <div style="display:flex; gap:8px;">
@@ -1226,15 +1295,15 @@
     </div>
   </main>
 
-  <!-- Modal Baca Materi (Khusus Penjelasan Materi Saja, Tidak Dicampur Soal) -->
+  <!-- Modal Baca Materi -->
   <div class="modal-bg" id="detailModal">
     <div class="liquid-glass modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <span class="badge-pill b-html" id="mBadge">HTML</span>
         <button type="button" class="btn btn-frosted btn-sm" id="closeDetail">✕ Tutup</button>
       </div>
-      <h3 class="font-serif-display" id="mTitle" style="font-size:1.5rem; margin-bottom:10px;"></h3>
-      <p id="mSummary" style="color:var(--text-secondary); font-size:0.94rem; margin-bottom:14px;"></p>
+      <h3 class="font-serif-display" id="mTitle" style="font-size:1.45rem; margin-bottom:10px;"></h3>
+      <p id="mSummary" style="color:var(--text-secondary); font-size:0.93rem; margin-bottom:14px;"></p>
       <ul class="notes-list" id="mPoints"></ul>
       <div style="background:rgba(245,158,11,0.08); border-left:3px solid var(--accent-warm); padding:10px 14px; border-radius:0 12px 12px 0; font-size:0.85rem; color:#fde68a; margin-bottom:16px;" id="mTip"></div>
 
@@ -1931,14 +2000,14 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       }
     ];
 
-    let doneList = JSON.parse(localStorage.getItem("rk_v9_done") || "[]");
-    let customList = JSON.parse(localStorage.getItem("rk_v9_custom") || "[]");
-    let scoreMap = JSON.parse(localStorage.getItem("rk_v9_scores") || "{}");
-    let answerMap = JSON.parse(localStorage.getItem("rk_v9_answers") || "{}");
+    let doneList = JSON.parse(localStorage.getItem("rk_v10_done") || "[]");
+    let customList = JSON.parse(localStorage.getItem("rk_v10_custom") || "[]");
+    let scoreMap = JSON.parse(localStorage.getItem("rk_v10_scores") || "{}");
+    let answerMap = JSON.parse(localStorage.getItem("rk_v10_answers") || "{}");
 
     let activeFilter = "all";
     let ujianFilter = "all";
-    let ujianMode = "abc";
+    let ujianMode = "keduanya";
     let modalTarget = null;
 
     function allLessons() {
@@ -1953,7 +2022,23 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       return "b-py";
     }
 
-    /* ================= NAVIGASI HALAMAN (MATERI / ABC+ESAI / NILAI / DLL) ================= */
+    function isItemFullyAnswered(item) {
+      const ans = answerMap[item.id];
+      if (!ans) return false;
+      const hasAbc = ans.abc !== null && ans.abc !== undefined;
+      const hasEsai = Boolean(String(ans.esai || "").trim());
+      return hasAbc && hasEsai;
+    }
+
+    function isItemPartiallyAnswered(item) {
+      const ans = answerMap[item.id];
+      if (!ans) return false;
+      const hasAbc = ans.abc !== null && ans.abc !== undefined;
+      const hasEsai = Boolean(String(ans.esai || "").trim());
+      return (hasAbc || hasEsai) && !(hasAbc && hasEsai);
+    }
+
+    /* ================= NAVIGASI HALAMAN ================= */
     function switchView(viewName) {
       document.querySelectorAll(".view-panel").forEach(v => {
         v.classList.toggle("active", v.id === "view-" + viewName);
@@ -2006,16 +2091,39 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       return { abcScore, esaiScore, total };
     }
 
-    function updateLiveAnsweredCount() {
+    /* Cek apakah SEMUA materi sudah selesai dikerjakan untuk memunculkan tombol Materi Selesai & Hitung Nilai */
+    function updateUjianCompletionState() {
       const items = allLessons();
-      const readyCount = items.filter(item => {
-        const ans = answerMap[item.id];
-        return ans && (ans.abc !== null && ans.abc !== undefined || Boolean((ans.esai || "").trim()));
-      }).length;
-      document.getElementById("ujianLiveCount").innerHTML = `Terjawab: <strong>${readyCount}</strong> dari ${items.length} materi`;
+      const completeCount = items.filter(isItemFullyAnswered).length;
+      const totalCount = items.length;
+      const pct = totalCount ? Math.round((completeCount / totalCount) * 100) : 0;
+      const allDone = totalCount > 0 && completeCount === totalCount;
+
+      document.getElementById("ujianLiveCount").textContent = `${completeCount} / ${totalCount} Lengkap`;
+      document.getElementById("ujianFinishFill").style.width = `${pct}%`;
+
+      const finishBox = document.getElementById("ujianFinishBox");
+      const submitBtn = document.getElementById("submitAllUjianBtn");
+      const jumpBtn = document.getElementById("jumpNextIncompleteBtn");
+      const titleEl = document.getElementById("ujianProgressTitle");
+      const hintEl = document.getElementById("ujianFinishHint");
+
+      if (allDone) {
+        finishBox.classList.add("all-ready");
+        titleEl.textContent = `🎉 Semua ${totalCount}/${totalCount} Materi Selesai Dijawab!`;
+        hintEl.textContent = "Semua soal ABC dan Esai di setiap materi sudah lengkap. Tekan tombol di bawah untuk menghitung seluruh nilai:";
+        submitBtn.style.display = "inline-flex";
+        jumpBtn.style.display = "none";
+      } else {
+        finishBox.classList.remove("all-ready");
+        const sisa = totalCount - completeCount;
+        titleEl.textContent = `Progres Penyelesaian Semua Materi (Kurang ${sisa} materi)`;
+        hintEl.textContent = "Isi pilihan ABC dan jawaban Esai pada seluruh materi di atas. Tombol Materi Selesai & Hitung Nilai akan muncul otomatis di sini saat semua materi selesai.";
+        submitBtn.style.display = "none";
+        jumpBtn.style.display = "inline-flex";
+      }
     }
 
-    /* Render SEMUA Soal ABC & Esai Langsung Tanpa Dropdown */
     function renderAllQuestions() {
       const container = document.getElementById("allQuestionsContainer");
       const items = allLessons().filter(x => {
@@ -2027,7 +2135,10 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
         const saved = answerMap[item.id] || { abc: null, esai: "" };
         const sc = scoreMap[item.id];
         const done = doneList.includes(item.id);
+        const fullAns = isItemFullyAnswered(item);
+        const partAns = isItemPartiallyAnswered(item);
         const cls = badgeClassFor(item);
+
         const abc = item.abc || {
           q: "Langkah pertama yang baik saat mempelajari materi ini adalah...",
           opts: ["A. Memahami konsep dasar", "B. Menghafal tanpa mencoba", "C. Mengabaikan error", "D. Menutup editor"],
@@ -2042,23 +2153,32 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
         const showAbc = ujianMode === "abc" || ujianMode === "keduanya";
         const showEsai = ujianMode === "esai" || ujianMode === "keduanya";
 
+        let statusBadgeHtml = `<span class="status-chip-pending" data-status-badge="${esc(item.id)}">Belum dijawab</span>`;
+        if (done && sc) {
+          statusBadgeHtml = `<span class="score-chip" data-status-badge="${esc(item.id)}">Nilai: ${sc.total}</span>`;
+        } else if (fullAns) {
+          statusBadgeHtml = `<span class="score-chip" data-status-badge="${esc(item.id)}">✓ Lengkap</span>`;
+        } else if (partAns) {
+          statusBadgeHtml = `<span class="status-chip-partial" data-status-badge="${esc(item.id)}">◐ 1/2 Terisi</span>`;
+        }
+
         return `
-          <div class="liquid-glass soal-card ${done ? "done-card" : ""}" data-qid="${esc(item.id)}">
+          <div class="liquid-glass soal-card ${(done || fullAns) ? "done-card" : ""}" data-qid="${esc(item.id)}">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span class="badge-pill ${cls}">${esc(item.badge)}</span>
-                <strong style="font-size:0.98rem; color:#fff;">${esc(item.title)}</strong>
+                <strong style="font-size:0.96rem; color:#fff;">${esc(item.title)}</strong>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
-                ${done && sc ? `<span class="score-chip">Nilai: ${sc.total}</span>` : ""}
+                ${statusBadgeHtml}
                 <button type="button" class="btn btn-frosted btn-sm peek-materi-btn" data-id="${esc(item.id)}">Baca Materi</button>
               </div>
             </div>
 
             ${showAbc ? `
               <div style="margin-bottom:${showEsai ? "16px" : "0"};">
-                <div style="font-size:0.75rem; font-weight:800; color:#7dd3fc; margin-bottom:4px;">SOAL ABC (50 POIN)</div>
-                <div style="font-size:0.92rem; font-weight:600; color:#f1f5f9;">${esc(abc.q)}</div>
+                <div style="font-size:0.74rem; font-weight:800; color:#7dd3fc; margin-bottom:4px;">SOAL ABC (50 POIN)</div>
+                <div style="font-size:0.91rem; font-weight:600; color:#f1f5f9;">${esc(abc.q)}</div>
                 <div>
                   ${abc.opts.map((opt, idx) => `
                     <label class="abc-opt">
@@ -2072,9 +2192,9 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
 
             ${showEsai ? `
               <div>
-                <div style="font-size:0.75rem; font-weight:800; color:#d8b4fe; margin-bottom:4px;">SOAL ESAI (50 POIN)</div>
-                <label for="esai_${esc(item.id)}" style="display:block; font-size:0.92rem; font-weight:600; color:#f1f5f9; margin-bottom:6px;">${esc(esai.q)}</label>
-                <textarea id="esai_${esc(item.id)}" class="input-ctrl esai-live-input" data-qid="${esc(item.id)}" style="width:100%;" rows="3" placeholder="Tulis jawaban esai singkat di sini...">${esc(saved.esai || "")}</textarea>
+                <div style="font-size:0.74rem; font-weight:800; color:#d8b4fe; margin-bottom:4px;">SOAL ESAI (50 POIN)</div>
+                <label for="esai_${esc(item.id)}" style="display:block; font-size:0.91rem; font-weight:600; color:#f1f5f9; margin-bottom:6px;">${esc(esai.q)}</label>
+                <textarea id="esai_${esc(item.id)}" class="input-ctrl esai-live-input" data-qid="${esc(item.id)}" rows="3" placeholder="Tulis jawaban esai singkat di sini...">${esc(saved.esai || "")}</textarea>
                 <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:4px;">Petunjuk: ${esc(esai.hint)}</div>
               </div>
             ` : ""}
@@ -2082,13 +2202,36 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
         `;
       }).join("");
 
+      function refreshCardBadge(qid) {
+        const item = allLessons().find(x => x.id === qid);
+        const card = container.querySelector(`.soal-card[data-qid="${qid}"]`);
+        const badgeEl = container.querySelector(`[data-status-badge="${qid}"]`);
+        if (!item || !card || !badgeEl) return;
+
+        const full = isItemFullyAnswered(item);
+        const part = isItemPartiallyAnswered(item);
+        card.classList.toggle("done-card", full || doneList.includes(qid));
+
+        if (full) {
+          badgeEl.className = "score-chip";
+          badgeEl.textContent = "✓ Lengkap";
+        } else if (part) {
+          badgeEl.className = "status-chip-partial";
+          badgeEl.textContent = "◐ 1/2 Terisi";
+        } else {
+          badgeEl.className = "status-chip-pending";
+          badgeEl.textContent = "Belum dijawab";
+        }
+      }
+
       container.querySelectorAll('input[type="radio"]').forEach(radio => {
         radio.addEventListener("change", e => {
           const qid = e.target.dataset.qid;
           if (!answerMap[qid]) answerMap[qid] = { abc: null, esai: "" };
           answerMap[qid].abc = Number(e.target.value);
-          localStorage.setItem("rk_v9_answers", JSON.stringify(answerMap));
-          updateLiveAnsweredCount();
+          localStorage.setItem("rk_v10_answers", JSON.stringify(answerMap));
+          refreshCardBadge(qid);
+          updateUjianCompletionState();
         });
       });
 
@@ -2097,8 +2240,9 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
           const qid = e.target.dataset.qid;
           if (!answerMap[qid]) answerMap[qid] = { abc: null, esai: "" };
           answerMap[qid].esai = e.target.value;
-          localStorage.setItem("rk_v9_answers", JSON.stringify(answerMap));
-          updateLiveAnsweredCount();
+          localStorage.setItem("rk_v10_answers", JSON.stringify(answerMap));
+          refreshCardBadge(qid);
+          updateUjianCompletionState();
         });
       });
 
@@ -2106,8 +2250,25 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
         btn.addEventListener("click", () => openLessonModal(btn.dataset.id));
       });
 
-      updateLiveAnsweredCount();
+      updateUjianCompletionState();
     }
+
+    document.getElementById("jumpNextIncompleteBtn").addEventListener("click", () => {
+      if (ujianFilter !== "all" || ujianMode !== "keduanya") {
+        ujianFilter = "all";
+        ujianMode = "keduanya";
+        document.querySelectorAll("#ujianFilterPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.ufilter === "all"));
+        document.querySelectorAll("#ujianModeTabs .mode-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.umode === "keduanya"));
+        renderAllQuestions();
+      }
+      const nextItem = allLessons().find(item => !isItemFullyAnswered(item));
+      if (!nextItem) return;
+      const targetCard = document.querySelector(`.soal-card[data-qid="${nextItem.id}"]`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        notify(`Menuju: ${nextItem.title}`);
+      }
+    });
 
     document.querySelectorAll("#ujianFilterPills .pill-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2129,35 +2290,27 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
 
     document.getElementById("submitAllUjianBtn").addEventListener("click", () => {
       const items = allLessons();
-      let newlyGraded = 0;
+      if (!items.every(isItemFullyAnswered)) {
+        notify("Selesaikan semua materi dulu ya");
+        return;
+      }
 
       items.forEach(item => {
         const ans = answerMap[item.id];
-        if (!ans) return;
-        const hasAbc = ans.abc !== null && ans.abc !== undefined;
-        const hasEsai = Boolean((ans.esai || "").trim());
-        if (!hasAbc && !hasEsai) return;
-
-        const res = gradeLesson(item, hasAbc ? ans.abc : null, ans.esai || "");
+        const res = gradeLesson(item, ans.abc, ans.esai);
         scoreMap[item.id] = { abcScore: res.abcScore, esaiScore: res.esaiScore, total: res.total };
         if (!doneList.includes(item.id)) {
           doneList.push(item.id);
         }
-        newlyGraded++;
       });
 
-      if (!newlyGraded) {
-        notify("Jawab minimal 1 soal ABC atau Esai dulu ya");
-        return;
-      }
-
-      localStorage.setItem("rk_v9_done", JSON.stringify(doneList));
-      localStorage.setItem("rk_v9_scores", JSON.stringify(scoreMap));
-      localStorage.setItem("rk_v9_answers", JSON.stringify(answerMap));
+      localStorage.setItem("rk_v10_done", JSON.stringify(doneList));
+      localStorage.setItem("rk_v10_scores", JSON.stringify(scoreMap));
+      localStorage.setItem("rk_v10_answers", JSON.stringify(answerMap));
 
       syncXP();
       renderLessons();
-      notify(`${newlyGraded} materi selesai dinilai!`);
+      notify(`Semua ${items.length} materi selesai dinilai!`);
       switchView("nilai");
     });
 
@@ -2178,7 +2331,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
 
       const listEl = document.getElementById("nilaiList");
       if (!doneItems.length) {
-        listEl.innerHTML = `<div style="grid-column:1/-1; color:var(--text-secondary); font-size:0.9rem;">Belum ada materi yang selesai. Klik tombol <strong>ABC + Esai</strong>, kerjakan soal, lalu tekan <strong>Materi Selesai &amp; Hitung Nilai</strong>.</div>`;
+        listEl.innerHTML = `<div style="grid-column:1/-1; color:var(--text-secondary); font-size:0.9rem;">Belum ada materi yang selesai dinilai. Buka <strong>ABC + Esai</strong>, selesaikan seluruh materi, lalu tekan <strong>Materi Selesai &amp; Hitung Nilai</strong>.</div>`;
         return;
       }
 
@@ -2187,8 +2340,8 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
         return `
           <div class="nilai-item">
             <div>
-              <div style="font-size:0.9rem; font-weight:700; color:#fff;">${esc(item.title)}</div>
-              <div style="font-size:0.77rem; color:var(--text-secondary); margin-top:2px;">ABC: ${sc.abcScore}/50 • Esai: ${sc.esaiScore}/50</div>
+              <div style="font-size:0.89rem; font-weight:700; color:#fff;">${esc(item.title)}</div>
+              <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">ABC: ${sc.abcScore}/50 • Esai: ${sc.esaiScore}/50</div>
             </div>
             <span class="score-chip">Nilai ${sc.total}</span>
           </div>
@@ -2229,11 +2382,11 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
               <span class="badge-pill ${cls}">${esc(item.badge)}</span>
               <div style="display:flex; align-items:center; gap:6px;">
                 ${done && sc ? `<span class="score-chip">Nilai: ${sc.total}</span>` : ""}
-                <span style="font-size:0.78rem; font-weight:700; color:${done ? "var(--accent-mint)" : "var(--text-secondary)"};">${done ? "✓ Selesai" : "Materi"}</span>
+                <span style="font-size:0.77rem; font-weight:700; color:${done ? "var(--accent-mint)" : "var(--text-secondary)"};">${done ? "✓ Selesai" : "Materi"}</span>
               </div>
             </div>
-            <h3 style="font-size:1.08rem; font-weight:700; color:#fff;">${esc(item.title)}</h3>
-            <p style="font-size:0.89rem; color:var(--text-secondary);">${fmtText(item.summary)}</p>
+            <h3 style="font-size:1.05rem; font-weight:700; color:#fff;">${esc(item.title)}</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">${fmtText(item.summary)}</p>
             <div class="code-shell">
               <div class="code-bar">
                 <span class="mono">${esc(item.file)}</span>
@@ -2312,12 +2465,13 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       doneList = [];
       scoreMap = {};
       answerMap = {};
-      localStorage.setItem("rk_v9_done", "[]");
-      localStorage.setItem("rk_v9_scores", "{}");
-      localStorage.setItem("rk_v9_answers", "{}");
+      localStorage.setItem("rk_v10_done", "[]");
+      localStorage.setItem("rk_v10_scores", "{}");
+      localStorage.setItem("rk_v10_answers", "{}");
       renderLessons();
+      renderAllQuestions();
       renderScoreboard();
-      notify("Semua nilai dan status selesai direset");
+      notify("Semua nilai dan jawaban direset");
     });
 
     document.querySelectorAll("#filterPills .pill-btn").forEach(btn => {
@@ -2367,10 +2521,11 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
           hint: "Sebutkan fungsi utama dan contoh penerapannya."
         }
       });
-      localStorage.setItem("rk_v9_custom", JSON.stringify(customList));
+      localStorage.setItem("rk_v10_custom", JSON.stringify(customList));
       e.target.reset();
       toggleMakeModal(false);
       renderLessons();
+      renderAllQuestions();
       notify("Kartu baru ditambahkan");
     });
 
@@ -2518,7 +2673,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
     function fitCanvas() {
       const canvas = document.getElementById("aiCanvas");
       const rect = canvas.getBoundingClientRect();
-      const w = Math.max(300, Math.floor(rect.width));
+      const w = Math.max(280, Math.floor(rect.width));
       const h = Math.max(240, Math.floor(rect.height));
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
@@ -2557,12 +2712,6 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      const glow = ctx.createRadialGradient(w * 0.25, h * 0.2, 10, w * 0.25, h * 0.2, Math.max(180, w * 0.35));
-      glow.addColorStop(0, "rgba(76, 201, 240, 0.14)");
-      glow.addColorStop(1, "transparent");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, w, h);
-
       const n = curEp.beats.length;
       const idx = Math.min(n - 1, Math.floor(p * n));
       const localP = (p * n) - idx;
@@ -2574,7 +2723,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
         speakSentenceClean(beat.say);
       }
 
-      const pad = Math.max(14, Math.min(24, w * 0.035));
+      const pad = Math.max(14, Math.min(22, w * 0.035));
       const isNarrow = w < 540;
 
       ctx.fillStyle = "#7dd3fc";
@@ -2683,7 +2832,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       box.innerHTML = EPISODES.map(ep => `
         <button type="button" class="episode-btn ${ep.id === curEp.id ? "active" : ""}" data-ep="${ep.id}">
           <div style="font-size:0.73rem; color:var(--accent-sky); font-weight:700;">ANIMASI • ${ep.dur}</div>
-          <div style="font-size:0.9rem; font-weight:700; margin-top:2px;">${esc(ep.title)}</div>
+          <div style="font-size:0.89rem; font-weight:700; margin-top:2px;">${esc(ep.title)}</div>
         </button>
       `).join("");
 
@@ -3101,21 +3250,13 @@ print("Hasil 2:", setelah_potongan(250000, 20))`,
       runLabNow();
     });
 
-    document.addEventListener("mousemove", e => {
-      document.querySelectorAll(".liquid-glass").forEach(el => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--gx", `${e.clientX - r.left}px`);
-        el.style.setProperty("--gy", `${e.clientY - r.top}px`);
-      });
-    });
-
     window.addEventListener("resize", () => drawStage(vidProg));
 
     document.getElementById("heroSnippet").innerHTML = hiCode(
 `1. Layar Materi: Fokus bacaan & contoh kode
 2. Layar ABC + Esai: Semua soal langsung tampil
-3. Tanpa pilih satu-satu, kerjakan bebas
-4. Klik "Materi Selesai" -> Rekap nilai muncul`
+3. Selesaikan semua materi -> tombol hitung nilai muncul
+4. Klik "Materi Selesai & Hitung Nilai" -> Rekap nilai tampil`
     );
 
     renderLessons();
