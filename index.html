@@ -144,43 +144,45 @@
     /* Navbar */
     .topnav {
       position: sticky;
-      top: 16px;
+      top: 12px;
       z-index: 60;
       max-width: 1140px;
-      margin: 16px auto 0;
-      padding: 10px 18px;
+      margin: 12px auto 0;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(10, 14, 23, 0.72);
+      background: rgba(10, 14, 23, 0.78);
       backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.75);
     }
 
     .brand-mark {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       text-decoration: none;
       color: #fff;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1rem;
+      flex-shrink: 0;
     }
 
     .brand-gem {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
       background: linear-gradient(135deg, rgba(76, 201, 240, 0.25), rgba(74, 222, 128, 0.22));
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: var(--accent-sky);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
@@ -188,16 +190,24 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-group::-webkit-scrollbar {
+      display: none;
     }
 
     .nav-group a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.22s ease;
     }
 
@@ -209,18 +219,20 @@
     .xp-badge {
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 6px 14px;
+      gap: 8px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(74, 222, 128, 0.09);
       border: 1px solid rgba(74, 222, 128, 0.24);
       color: var(--accent-mint);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .xp-track {
-      width: 54px;
+      width: 44px;
       height: 5px;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.12);
@@ -246,7 +258,7 @@
 
     /* Hero */
     .hero {
-      padding: 58px 0 36px;
+      padding: 52px 0 36px;
       display: grid;
       grid-template-columns: 1.18fr 0.82fr;
       gap: 34px;
@@ -737,8 +749,28 @@
       .hero, .studio-grid, .sim-layout, .lab-split {
         grid-template-columns: 1fr;
       }
+    }
+
+    @media (max-width: 640px) {
       .topnav {
+        flex-wrap: wrap;
+        row-gap: 8px;
+        padding: 10px 12px;
         border-radius: 22px;
+      }
+
+      .nav-group {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .cta-row .btn {
+        flex: 1 1 auto;
+        padding: 10px 14px;
+        font-size: 0.84rem;
       }
     }
   </style>
