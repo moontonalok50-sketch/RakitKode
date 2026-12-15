@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RakitKode — Ruang Belajar Koding & Python</title>
+  <title>RakitKode — Belajar Dasar HTML & Logika Kode</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -436,9 +436,9 @@
       border-radius: 999px;
     }
 
-    .b-web { background: rgba(76, 201, 240, 0.14); color: #7dd3fc; border: 1px solid rgba(76, 201, 240, 0.25); }
-    .b-py  { background: rgba(74, 222, 128, 0.14); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.25); }
-    .b-cus { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .b-html { background: rgba(76, 201, 240, 0.15); color: #7dd3fc; border: 1px solid rgba(76, 201, 240, 0.28); }
+    .b-py   { background: rgba(74, 222, 128, 0.14); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.25); }
+    .b-cus  { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.25); }
 
     .inline-token {
       background: rgba(255, 255, 255, 0.08);
@@ -682,6 +682,23 @@
       padding: 26px;
     }
 
+    .notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .notes-list li {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
     .field {
       display: flex;
       flex-direction: column;
@@ -801,7 +818,7 @@
     </nav>
 
     <div class="xp-badge">
-      <span id="xpLabel">0/9 Selesai</span>
+      <span id="xpLabel">0/8 Selesai</span>
       <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
     </div>
   </header>
@@ -809,13 +826,13 @@
   <main class="wrap">
     <section class="hero">
       <div class="reveal">
-        <div class="kicker">✦ Belajar Koding & Python Tanpa Kaku</div>
-        <h1 class="font-serif-display">Rakit logika dari nol, <em>bukan sekadar hafal sintaks.</em></h1>
+        <div class="kicker">✦ Belajar Dasar HTML & Logika Bertahap</div>
+        <h1 class="font-serif-display">Pahami dasar HTML satu per satu, <em>tanpa bikin pusing.</em></h1>
         <p>
-          Mulai dari struktur HTML, tata letak kaca transparan, interaksi JavaScript, sampai logika Python—disajikan dengan animasi visual, bedah isi memori langkah demi langkah, dan editor yang bisa langsung kamu otak-atik.
+          Setiap kartu materi dipisah fokusnya—mulai dari kerangka dokumen HTML, tag teks &amp; judul, sampai tautan, gambar, dan daftar—lengkap dengan penjelasan fungsi tag serta lab uji coba langsung.
         </p>
         <div class="cta-row">
-          <a href="#materi" class="btn btn-luminous">Jelajahi Materi</a>
+          <a href="#materi" class="btn btn-luminous">Mulai Belajar HTML</a>
           <a href="#video-ai" class="btn btn-frosted">Putar Video AI</a>
           <button type="button" class="btn btn-frosted" id="openMakeCard">+ Buat Kartu</button>
         </div>
@@ -823,8 +840,8 @@
 
       <div class="liquid-glass reveal" style="padding: 22px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <span class="mono" style="font-size:0.78rem; color:var(--text-secondary);">materi_html_dasar.html</span>
-          <span class="badge-pill b-web">CONTOH HTML</span>
+          <span class="mono" style="font-size:0.78rem; color:var(--text-secondary);">kerangka_html.html</span>
+          <span class="badge-pill b-html">HTML MURNI</span>
         </div>
         <pre class="code-area" style="max-height:none; background:transparent; padding:0;"><code id="heroSnippet"></code></pre>
       </div>
@@ -833,16 +850,16 @@
     <section id="materi">
       <div class="sec-top reveal">
         <div>
-          <h2 class="font-serif-display">Kartu Materi & Catatan</h2>
-          <p>Pilih topik yang ingin kamu pahami, atau bikin kartu catatan sendiri.</p>
+          <h2 class="font-serif-display">Kartu Materi Terpisah</h2>
+          <p>Tiap topik berdiri sendiri agar lebih mudah dipahami dan tidak menumpuk.</p>
         </div>
         <button type="button" class="btn btn-frosted btn-sm" id="openMakeCard2">+ Tambah Kartu Materi</button>
       </div>
 
       <div class="filter-pills reveal" id="filterPills">
         <button type="button" class="pill-btn active" data-filter="all">Semua</button>
-        <button type="button" class="pill-btn" data-filter="web">HTML • CSS • JS</button>
-        <button type="button" class="pill-btn" data-filter="python">Python</button>
+        <button type="button" class="pill-btn" data-filter="html">Dasar HTML</button>
+        <button type="button" class="pill-btn" data-filter="python">Dasar Python</button>
         <button type="button" class="pill-btn" data-filter="custom">Kartu Kustom</button>
       </div>
 
@@ -853,7 +870,7 @@
       <div class="sec-top reveal">
         <div>
           <h2 class="font-serif-display">Studio Video Animasi AI</h2>
-          <p>Ilustrasi bergerak dengan tata letak yang rapi di layar HP maupun desktop, serta narasi yang tidak terpotong.</p>
+          <p>Penjelasan visual per bagian dengan tata letak yang rapi di HP maupun desktop.</p>
         </div>
       </div>
 
@@ -875,7 +892,7 @@
           </div>
 
           <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-            <input type="text" id="topicInput" class="input-ctrl" style="flex:1; min-width:210px;" placeholder="Bikin animasi topik lain, misal: Struktur HTML Dasar..." />
+            <input type="text" id="topicInput" class="input-ctrl" style="flex:1; min-width:210px;" placeholder="Bikin animasi topik lain, misal: Tag Daftar ul dan ol..." />
             <button type="button" class="btn btn-frosted btn-sm" id="makeVidBtn">✦ Rakit Video</button>
           </div>
         </div>
@@ -893,7 +910,6 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="pill-btn active sim-switch" data-key="loop">Perulangan</button>
           <button type="button" class="pill-btn sim-switch" data-key="branch">Percabangan</button>
-          <button type="button" class="pill-btn sim-switch" data-key="dom">Aksi Tombol</button>
         </div>
       </div>
 
@@ -936,14 +952,14 @@
           <p>Ubah isi kode di sebelah kiri, lalu klik Jalankan untuk melihat hasilnya secara langsung.</p>
         </div>
         <div style="display:flex; gap:8px;">
-          <button type="button" class="pill-btn active" id="tabWeb">Web (HTML/CSS/JS)</button>
+          <button type="button" class="pill-btn active" id="tabHtml">HTML Murni</button>
           <button type="button" class="pill-btn" id="tabPy">Python</button>
         </div>
       </div>
 
       <div class="liquid-glass reveal" style="padding:22px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-          <span class="mono" id="labTitle" style="font-size:0.84rem; color:var(--accent-sky);">struktur_html_dasar.html</span>
+          <span class="mono" id="labTitle" style="font-size:0.84rem; color:var(--accent-sky);">1_kerangka_html.html</span>
           <div style="display:flex; gap:8px;">
             <button type="button" class="btn btn-luminous btn-sm" id="execLabBtn">▶ Jalankan</button>
             <button type="button" class="btn btn-frosted btn-sm" id="revertLabBtn">Kembalikan</button>
@@ -964,11 +980,12 @@
   <div class="modal-bg" id="detailModal">
     <div class="liquid-glass modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <span class="badge-pill b-web" id="mBadge">WEB</span>
+        <span class="badge-pill b-html" id="mBadge">HTML</span>
         <button type="button" class="btn btn-frosted btn-sm" id="closeDetail">✕ Tutup</button>
       </div>
       <h3 class="font-serif-display" id="mTitle" style="font-size:1.5rem; margin-bottom:10px;"></h3>
       <p id="mSummary" style="color:var(--text-secondary); font-size:0.94rem; margin-bottom:14px;"></p>
+      <ul class="notes-list" id="mPoints"></ul>
       <div style="background:rgba(245,158,11,0.08); border-left:3px solid var(--accent-warm); padding:10px 14px; border-radius:0 12px 12px 0; font-size:0.85rem; color:#fde68a; margin-bottom:16px;" id="mTip"></div>
       <div class="code-shell" style="margin-bottom:18px;">
         <div class="code-bar">
@@ -993,13 +1010,13 @@
       <form id="makeForm">
         <div class="field">
           <label for="fTitle">Judul</label>
-          <input type="text" id="fTitle" class="input-ctrl" placeholder="Misal: Dasar Tag HTML & Heading" required />
+          <input type="text" id="fTitle" class="input-ctrl" placeholder="Misal: Tag Tabel HTML" required />
         </div>
         <div class="field">
           <label for="fTrack">Jalur</label>
           <select id="fTrack" class="input-ctrl">
-            <option value="web">Web (HTML/CSS/JS)</option>
-            <option value="python">Python</option>
+            <option value="html">Dasar HTML</option>
+            <option value="python">Dasar Python</option>
           </select>
         </div>
         <div class="field">
@@ -1008,7 +1025,7 @@
         </div>
         <div class="field">
           <label for="fCode">Contoh Kode</label>
-          <textarea id="fCode" class="input-ctrl mono" rows="5" placeholder='<h1>Halo HTML</h1>&#10;<p>Paragraf pertama saya.</p>' required></textarea>
+          <textarea id="fCode" class="input-ctrl mono" rows="5" placeholder="<h1>Halo HTML</h1>&#10;<p>Paragraf pertama saya.</p>" required></textarea>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px;">
           <button type="button" class="btn btn-frosted" id="cancelMake">Batal</button>
@@ -1036,7 +1053,7 @@
 
     function hiCode(raw) {
       const safe = esc(raw);
-      const re = /(&lt;\/?[a-zA-Z0-9-]+(?:\s+[^&]*?)?&gt;)|(&quot;(?:[^&]|&(?!quot;))*?&quot;|&#39;(?:[^&]|&(?!#39;))*?&#39;)|(\b(?:def|return|if|elif|else|for|while|in|import|from|class|True|False|None|const|let|var|function|document)\b)|((?:#|\/\/).*$)|(\b\d+(?:\.\d+)?\b)/gm;
+      const re = /(&lt;\/?[a-zA-Z0-9-]+(?:\s+[^&]*?)?&gt;)|(&quot;(?:[^&]|&(?!quot;))*?&quot;|&#39;(?:[^&]|&(?!#39;))*?&#39;)|(\b(?:def|return|if|elif|else|for|while|in|import|from|class|True|False|None)\b)|((?:#|\/\/).*$)|(\b\d+(?:\.\d+)?\b)/gm;
       return safe.replace(re, (m, tag, str, kw, com, num) => {
         if (tag) return `<span class="tok-tag">${tag}</span>`;
         if (str) return `<span class="tok-str">${str}</span>`;
@@ -1055,155 +1072,113 @@
       window.__toastT = setTimeout(() => el.classList.remove("show"), 2300);
     }
 
-    const HTML_STARTER_CODE = `<!DOCTYPE html>
+    const LESSONS = [
+      {
+        id: "html-1-kerangka",
+        track: "html",
+        badge: "HTML 1 • KERANGKA",
+        title: "1. Struktur Dasar Dokumen HTML",
+        summary: "Materi terpisah khusus kerangka utama dokumen HTML (`<!DOCTYPE html>`, `<html>`, `<head>`, dan `<body>`) tanpa dicampur CSS/JS.",
+        points: [
+          "`<!DOCTYPE html>` — deklarasi di baris paling atas agar browser mengenali standar HTML5.",
+          "`<html>` — pembungkus akar seluruh isi halaman web.",
+          "`<head>` — wadah informasi halaman seperti `<meta charset=\"UTF-8\">` dan `<title>` di tab browser.",
+          "`<body>` — area utama tempat menaruh konten yang tampil di layar browser."
+        ],
+        tip: "Biasakan menulis `<head>` dan `<body>` secara terpisah supaya struktur halaman rapi sejak awal.",
+        file: "1_kerangka_html.html",
+        mode: "html",
+        code: `<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Belajar HTML</title>
-  <style>
-    body { font-family: system-ui; background: #090d16; color: #f1f5f9; padding: 20px; }
-    .box { max-width: 420px; padding: 18px; border-radius: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); }
-    a { color: #4cc9f0; }
-  </style>
+  <title>Judul Halaman Web</title>
 </head>
 <body>
-  <div class="box">
-    <h1>Halo, Dunia HTML!</h1>
-    <p>HTML membentuk kerangka halaman: judul, paragraf, daftar, dan tautan.</p>
-    <ul>
-      <li><code>&lt;h1&gt;</code> untuk judul utama</li>
-      <li><code>&lt;p&gt;</code> untuk paragraf teks</li>
-      <li><code>&lt;a&gt;</code> untuk tautan link</li>
-    </ul>
-    <a href="#materi">Kembali ke materi</a>
-  </div>
-</body>
-</html>`;
-
-    const LESSONS = [
-      {
-        id: "html-dasar",
-        track: "web",
-        badge: "HTML DASAR",
-        title: "1. Struktur Dasar HTML & Tag Teks",
-        summary: "Setiap halaman web diawali `<!DOCTYPE html>`, lalu dibagi menjadi `<head>` (info halaman) dan `<body>` (isi yang tampil di layar seperti `<h1>`, `<p>`, `<ul>`, dan `<a>`).",
-        tip: "Selalu tutup tag pasangan seperti `<p>...</p>` atau `<h1>...</h1>` agar tata letak halaman tidak berantakan.",
-        file: "struktur_html_dasar.html",
-        mode: "web",
-        code: HTML_STARTER_CODE
-      },
-      {
-        id: "html-kartu",
-        track: "web",
-        badge: "HTML & JS",
-        title: "2. Bikin Kartu Dinamis dari Input Pengguna",
-        summary: "Gabungkan `<input>` dan `<button>` dengan fungsi JavaScript agar setiap kali tombol ditekan, kartu baru langsung muncul di layar.",
-        tip: "Pastikan id pada elemen HTML sama persis dengan yang dipanggil di `document.getElementById(...)`.",
-        file: "buat_kartu.html",
-        mode: "web",
-        code: `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <style>
-    body { font-family: system-ui; background: #090d16; color: #f1f5f9; padding: 22px; }
-    .card { max-width: 400px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); padding: 18px; border-radius: 18px; }
-    input, button { width: 100%; padding: 10px 12px; margin-top: 8px; border-radius: 10px; box-sizing: border-box; }
-    input { background: #060911; color: #fff; border: 1px solid #334155; }
-    button { background: #4cc9f0; color: #041017; font-weight: 700; border: none; cursor: pointer; }
-    .item { margin-top: 10px; padding: 10px 12px; border-radius: 11px; background: rgba(74,222,128,0.13); border: 1px solid rgba(74,222,128,0.35); }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h3>Catatan Cepat</h3>
-    <input id="topik" type="text" placeholder="Tulis judul kartu..." />
-    <button type="button" onclick="tambahKartu()">+ Buat Kartu</button>
-    <div id="hasil"></div>
-  </div>
-  <script>
-    function tambahKartu() {
-      const inp = document.getElementById("topik");
-      const val = inp.value.trim() || "Catatan Tanpa Judul";
-      const box = document.getElementById("hasil");
-      const div = document.createElement("div");
-      div.className = "item";
-      div.textContent = "✦ " + val;
-      box.prepend(div);
-      inp.value = "";
-    }
-  <\/script>
+  <h1>Halo Dunia!</h1>
+  <p>Ini adalah paragraf pertama saya.</p>
 </body>
 </html>`
       },
       {
-        id: "css-kaca",
-        track: "web",
-        badge: "CSS GRID",
-        title: "3. Tata Letak Grid & Permukaan Kaca",
-        summary: "Pakai `display: grid` dan `backdrop-filter: blur(16px)` supaya elemen terlihat melayang lembut di atas latar gradasi.",
-        tip: "Jangan beri blur terlalu ekstrem—kisaran `12px` sampai `22px` sudah cukup memberi kedalaman tanpa membuat teks kabur.",
-        file: "kaca_grid.html",
-        mode: "web",
+        id: "html-2-teks",
+        track: "html",
+        badge: "HTML 2 • TEKS",
+        title: "2. Heading (<h1>–<h6>), Paragraf (<p>), & <br>",
+        summary: "Fokus mempelajari cara menulis judul bertingkat, paragraf teks, dan pindah baris menggunakan tag HTML murni.",
+        points: [
+          "`<h1>` sampai `<h6>` — tag judul (heading), dengan `<h1>` paling besar dan `<h6>` paling kecil.",
+          "`<p>` — membungkus satu paragraf teks agar punya jarak antarblok alami.",
+          "`<br>` — tag tunggal untuk memutus baris ke bawah di dalam teks."
+        ],
+        tip: "Gunakan `<h1>` hanya untuk judul utama halaman, lalu lanjutkan ke `<h2>` atau `<h3>` untuk subjudul.",
+        file: "2_teks_dan_heading.html",
+        mode: "html",
         code: `<!DOCTYPE html>
 <html lang="id">
 <head>
-  <style>
-    body { margin: 0; padding: 24px; min-height: 100vh; font-family: system-ui; color: #fff; background: radial-gradient(circle at 20% 20%, #0ea5e9, #070a12 65%); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 14px; }
-    .glass { padding: 18px; border-radius: 18px; background: rgba(255,255,255,0.08); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.18); transition: 0.25s; }
-    .glass:hover { transform: translateY(-4px); }
-  </style>
+  <meta charset="UTF-8" />
+  <title>Judul & Paragraf</title>
 </head>
 <body>
-  <div class="grid">
-    <div class="glass"><strong>HTML</strong><p>Struktur isi</p></div>
-    <div class="glass"><strong>CSS</strong><p>Gaya & ruang</p></div>
-    <div class="glass"><strong>JS</strong><p>Respon aksi</p></div>
-  </div>
+  <h1>Judul Utama</h1>
+  <h2>Subjudul Bagian</h2>
+  <p>Paragraf pertama berisi penjelasan singkat.</p>
+  <p>Baris satu<br>Baris dua setelah tag br.</p>
 </body>
 </html>`
       },
       {
-        id: "js-interaksi",
-        track: "web",
-        badge: "JAVASCRIPT",
-        title: "4. Mengubah Nilai & Tampilan Secara Realtime",
-        summary: "Simpan angka atau status di variabel JavaScript, lalu perbarui teks di halaman setiap kali ada interaksi.",
-        tip: "Pisahkan logika perhitungan dari penulisan teks ke layar agar kode lebih rapi saat di-debug.",
-        file: "hitung_klik.html",
-        mode: "web",
+        id: "html-3-elemen",
+        track: "html",
+        badge: "HTML 3 • ELEMEN",
+        title: "3. Tautan (<a>), Gambar (<img>), List, & Format Teks",
+        summary: "Mengenal tag HTML murni untuk membuat link, menampilkan gambar, menyusun daftar berpoin/bernomor, serta menebalkan/memiringkan teks.",
+        points: [
+          "`<a href=\"...\">` — membuat tautan (link) ke halaman atau situs lain.",
+          "`<img src=\"...\" alt=\"...\">` — tag tunggal untuk menampilkan gambar beserta teks alternatif.",
+          "`<ul>` & `<ol>` dengan `<li>` — daftar poin bulat (`ul`) atau daftar bernomor (`ol`).",
+          "`<strong>` & `<em>` — menebalkan teks penting atau memiringkan penekanan."
+        ],
+        tip: "Selalu isi atribut `alt` pada `<img>` agar maksud gambar tetap jelas walau gambar gagal dimuat.",
+        file: "3_link_gambar_list.html",
+        mode: "html",
         code: `<!DOCTYPE html>
 <html lang="id">
 <head>
-  <style>
-    body { font-family: system-ui; background: #080c14; color: #f8fafc; display: grid; place-items: center; height: 250px; }
-    .wrap { text-align: center; background: rgba(255,255,255,0.06); padding: 24px 32px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.14); }
-    button { padding: 9px 16px; border-radius: 10px; border: none; background: #4ade80; color: #052e16; font-weight: 700; cursor: pointer; }
-  </style>
+  <meta charset="UTF-8" />
+  <title>Link, Gambar & Daftar</title>
 </head>
 <body>
-  <div class="wrap">
-    <h2 id="teks">Target: 0</h2>
-    <button id="btn">+25</button>
-  </div>
-  <script>
-    let poin = 0;
-    document.getElementById("btn").addEventListener("click", () => {
-      poin += 25;
-      document.getElementById("teks").textContent = "Target: " + poin;
-    });
-  <\/script>
+  <h1>Elemen Dasar HTML</h1>
+  <p>Teks ini memakai <strong>tebal</strong> dan <em>miring</em>.</p>
+  <p><a href="https://example.com">Kunjungi Contoh Situs</a></p>
+  <img src="https://via.placeholder.com/220x90?text=Contoh+Gambar" alt="Contoh gambar placeholder" />
+  <h3>Daftar Belanja (ul)</h3>
+  <ul>
+    <li>Poin 1</li>
+    <li>Poin 2</li>
+  </ul>
+  <h3>Urutan Langkah (ol)</h3>
+  <ol>
+    <li>Buka editor</li>
+    <li>Tulis tag HTML</li>
+  </ol>
 </body>
 </html>`
       },
       {
-        id: "py-variabel",
+        id: "py-1-variabel",
         track: "python",
-        badge: "PYTHON",
-        title: "5. Variabel & f-string yang Enak Dibaca",
-        summary: "Gunakan `f\"...\"` untuk menggabungkan teks dan nilai variabel tanpa repot menyambung tanda tambah berulang.",
-        tip: "Beri nama variabel yang jelas sesuai fungsinya, misalnya `harga_satuan` atau `sisa_saldo`.",
-        file: "variabel_fstring.py",
+        badge: "PYTHON 1 • VARIABEL",
+        title: "4. Variabel & f-string di Python",
+        summary: "Menyimpan data ke variabel dan menampilkannya ke layar menggunakan `print()` serta `f\"...\"`.",
+        points: [
+          "Variabel menyimpan nilai seperti teks (`str`) atau angka (`int`).",
+          "`f\"...\"` memudahkan menyisipkan variabel langsung di dalam tanda kutip."
+        ],
+        tip: "Gunakan nama variabel huruf kecil dengan garis bawah (`_`), contoh: `harga_barang`.",
+        file: "4_variabel_python.py",
         mode: "python",
         code: `item = "Buku Catatan"
 harga = 45000
@@ -1213,13 +1188,18 @@ total = harga * qty
 print(f"{qty}x {item} = Rp {total}")`
       },
       {
-        id: "py-kondisi",
+        id: "py-2-kondisi",
         track: "python",
-        badge: "PYTHON",
-        title: "6. Logika Kondisi if / elif / else",
-        summary: "Program memilih jalur eksekusi berdasarkan syarat tertentu. Perhatikan spasi indentasi di dalam blok.",
-        tip: "Pastikan kondisi yang paling spesifik ditulis lebih dulu sebelum kondisi yang lebih luas.",
-        file: "status_target.py",
+        badge: "PYTHON 2 • KONDISI",
+        title: "5. Logika Percabangan if / elif / else",
+        summary: "Mengatur keputusan program berdasarkan kondisi tertentu dengan indentasi spasi yang konsisten.",
+        points: [
+          "`if` mengecek syarat pertama.",
+          "`elif` mengecek syarat alternatif jika `if` bernilai salah.",
+          "`else` berjalan jika semua syarat sebelumnya tidak terpenuhi."
+        ],
+        tip: "Jangan mencampur spasi dan Tab dalam satu blok yang sama agar tidak kena `IndentationError`.",
+        file: "5_kondisi_python.py",
         mode: "python",
         code: `persen_tercapai = 80
 
@@ -1233,13 +1213,17 @@ else:
 print(f"Progres {persen_tercapai}%: {status}")`
       },
       {
-        id: "py-loop",
+        id: "py-3-loop",
         track: "python",
-        badge: "PYTHON",
-        title: "7. Perulangan for & Akumulasi Nilai",
-        summary: "Biarkan Python mengulang langkah yang sama sambil memperbarui nilai variabel penampung di tiap putaran.",
-        tip: "`range(1, 5)` akan berjalan sebanyak 4 kali dengan nilai `1, 2, 3, 4`.",
-        file: "akumulasi_loop.py",
+        badge: "PYTHON 3 • LOOP",
+        title: "6. Perulangan for & Akumulasi Nilai",
+        summary: "Mengulang langkah hitung secara otomatis menggunakan `for` dan `range(...)`.",
+        points: [
+          "`range(1, 5)` menghasilkan angka berurutan `1, 2, 3, 4`.",
+          "Variabel penampung diperbarui pada tiap putaran loop."
+        ],
+        tip: "Angka batas akhir pada `range(awal, akhir)` tidak ikut dihitung.",
+        file: "6_loop_python.py",
         mode: "python",
         code: `saldo = 0
 for hari in range(1, 5):
@@ -1247,13 +1231,17 @@ for hari in range(1, 5):
     print(f"Hari {hari} -> Rp {saldo}")`
       },
       {
-        id: "py-koleksi",
+        id: "py-4-koleksi",
         track: "python",
-        badge: "PYTHON",
-        title: "8. List & Dictionary untuk Data Terstruktur",
-        summary: "Gunakan `list` untuk urutan data dan `dictionary` untuk pasangan kunci-nilai seperti `{\"nama\": ...}`.",
-        tip: "Struktur ini sangat berguna saat mengolah data JSON, respons API, atau daftar catatan.",
-        file: "data_dict.py",
+        badge: "PYTHON 4 • KOLEKSI",
+        title: "7. List & Dictionary Terstruktur",
+        summary: "Menyimpan banyak data dalam `list` dan pasangan kunci-nilai dalam `dictionary`.",
+        points: [
+          "`list` memakai tanda kurung siku `[...]`, cocok untuk urutan item.",
+          "`dictionary` memakai kurung kurawal `{\"kunci\": nilai}` agar data mudah dibaca."
+        ],
+        tip: "Akses isi dictionary menggunakan nama kuncinya, misalnya `row['topik']`.",
+        file: "7_koleksi_python.py",
         mode: "python",
         code: `catatan = [
     {"topik": "HTML", "paham": "Ya"},
@@ -1264,13 +1252,17 @@ for row in catatan:
     print(f"{row['topik']} -> {row['paham']}")`
       },
       {
-        id: "py-fungsi",
+        id: "py-5-fungsi",
         track: "python",
-        badge: "PYTHON",
-        title: "9. Membungkus Logika ke Dalam Fungsi def",
-        summary: "Buat fungsi dengan `def` agar aturan hitung bisa dipakai berkali-kali dengan input berbeda.",
-        tip: "Gunakan `return` bila kamu ingin hasil hitungnya dipakai lagi oleh bagian kode lain.",
-        file: "fungsi_hitung.py",
+        badge: "PYTHON 5 • FUNGSI",
+        title: "8. Membuat Fungsi dengan def",
+        summary: "Membungkus rumus atau langkah yang sering dipakai ke dalam fungsi agar tidak tulis ulang kode.",
+        points: [
+          "`def nama_fungsi(parameter):` mendefinisikan fungsi baru.",
+          "`return` mengembalikan hasil hitung ke pemanggil fungsi."
+        ],
+        tip: "Pisahkan fungsi hitung dengan `print()` agar hasilnya fleksibel dipakai di tempat lain.",
+        file: "8_fungsi_python.py",
         mode: "python",
         code: `def setelah_potongan(harga, persen):
     return harga - (harga * persen / 100)
@@ -1280,8 +1272,8 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       }
     ];
 
-    let doneList = JSON.parse(localStorage.getItem("rk_v4_done") || "[]");
-    let customList = JSON.parse(localStorage.getItem("rk_v4_custom") || "[]");
+    let doneList = JSON.parse(localStorage.getItem("rk_v5_done") || "[]");
+    let customList = JSON.parse(localStorage.getItem("rk_v5_custom") || "[]");
     let activeFilter = "all";
     let modalTarget = null;
 
@@ -1312,7 +1304,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
 
       grid.innerHTML = items.map(item => {
         const done = doneList.includes(item.id);
-        const cls = item.isCustom ? "b-cus" : (item.track === "web" ? "b-web" : "b-py");
+        const cls = item.isCustom ? "b-cus" : (item.track === "html" ? "b-html" : "b-py");
         return `
           <article class="liquid-glass card-item ${done ? "done-card" : ""}" data-id="${esc(item.id)}">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -1329,7 +1321,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
               <pre class="code-area"><code>${hiCode(item.code)}</code></pre>
             </div>
             <div style="display:flex; justify-content:space-between; gap:8px; margin-top:auto;">
-              <button type="button" class="btn btn-frosted btn-sm open-btn" data-id="${esc(item.id)}">Detail</button>
+              <button type="button" class="btn btn-frosted btn-sm open-btn" data-id="${esc(item.id)}">Penjelasan &amp; Detail</button>
               <button type="button" class="btn btn-luminous btn-sm lab-btn" data-id="${esc(item.id)}">Coba di Lab →</button>
             </div>
           </article>
@@ -1357,9 +1349,17 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       const item = allLessons().find(x => x.id === id);
       if (!item) return;
       modalTarget = item;
-      document.getElementById("mBadge").textContent = item.badge;
+      const badge = document.getElementById("mBadge");
+      badge.textContent = item.badge;
+      badge.className = "badge-pill " + (item.isCustom ? "b-cus" : (item.track === "html" ? "b-html" : "b-py"));
       document.getElementById("mTitle").textContent = item.title;
       document.getElementById("mSummary").innerHTML = fmtText(item.summary);
+
+      const pts = Array.isArray(item.points) && item.points.length
+        ? item.points
+        : ["Baca kode contoh di bawah lalu ubah nilai teksnya.", "Klik Buka di Code Lab untuk menguji hasilnya langsung."];
+      document.getElementById("mPoints").innerHTML = pts.map(p => `<li>${fmtText(p)}</li>`).join("");
+
       document.getElementById("mTip").textContent = item.tip || "Coba modifikasi nilai di Code Lab untuk melihat perbedaannya.";
       document.getElementById("mFile").textContent = item.file;
       document.getElementById("mCode").innerHTML = hiCode(item.code);
@@ -1380,7 +1380,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       const idx = doneList.indexOf(modalTarget.id);
       if (idx === -1) doneList.push(modalTarget.id);
       else doneList.splice(idx, 1);
-      localStorage.setItem("rk_v4_done", JSON.stringify(doneList));
+      localStorage.setItem("rk_v5_done", JSON.stringify(doneList));
       openLessonModal(modalTarget.id);
       renderLessons();
     });
@@ -1417,15 +1417,16 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
         id: "cus-" + Date.now(),
         track,
         isCustom: true,
-        badge: track === "web" ? "WEB KUSTOM" : "PYTHON KUSTOM",
+        badge: track === "html" ? "HTML KUSTOM" : "PYTHON KUSTOM",
         title,
         summary,
+        points: [summary],
         tip: "Kartu catatan buatanmu sendiri.",
-        file: track === "web" ? "catatan.html" : "catatan.py",
+        file: track === "html" ? "catatan.html" : "catatan.py",
         mode: track,
         code
       });
-      localStorage.setItem("rk_v4_custom", JSON.stringify(customList));
+      localStorage.setItem("rk_v5_custom", JSON.stringify(customList));
       e.target.reset();
       toggleMakeModal(false);
       renderLessons();
@@ -1434,7 +1435,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
 
     const EPISODES = [
       {
-        id: "ep-html",
+        id: "ep-html-kerangka",
         title: "Kerangka Dasar HTML",
         dur: "00:21",
         beats: [
@@ -1443,22 +1444,22 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
             say: "Dokumen HTML dimulai dari doctype lalu dibungkus tag html, head untuk info, dan body untuk isi layar.",
             lines: ["<!DOCTYPE html>", "<html>", "  <head><title>Web</title></head>", "  <body>"],
             cards: [
-              { k: "<head>", v: "Judul & style", c: "#7dd3fc" },
-              { k: "<body>", v: "Isi terlihat", c: "#86efac" }
+              { k: "<head>", v: "Info & judul tab", c: "#7dd3fc" },
+              { k: "<body>", v: "Isi tampil di layar", c: "#86efac" }
             ]
           },
           {
             label: "Judul & Paragraf",
             say: "Di dalam body, h1 dipakai untuk judul utama dan p dipakai untuk paragraf teks.",
-            lines: ["    <h1>Halo Dunia</h1>", "    <p>Belajar HTML itu runtut.</p>"],
+            lines: ["    <h1>Halo Dunia</h1>", "    <p>Paragraf pertama</p>"],
             cards: [
               { k: "<h1>", v: "Heading utama", c: "#fcd34d" },
-              { k: "<p>", v: "Paragraf", c: "#d8b4fe" }
+              { k: "<p>", v: "Paragraf teks", c: "#d8b4fe" }
             ]
           },
           {
             label: "Penutup Rapih",
-            say: "Setiap tag yang dibuka harus ditutup dengan tanda garis miring agar struktur tetap aman.",
+            say: "Tag berpasangan ditutup dengan garis miring agar struktur dokumen tetap rapi.",
             lines: ["  </body>", "</html>"],
             cards: [
               { k: "Status", v: "Struktur valid", c: "#86efac" }
@@ -1467,34 +1468,34 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
         ]
       },
       {
-        id: "ep-dom",
-        title: "Tombol Munculkan Kartu",
+        id: "ep-html-tag",
+        title: "Link, Gambar & Daftar HTML",
         dur: "00:21",
         beats: [
           {
-            label: "Struktur Elemen",
-            say: "Pertama, kita punya kotak input dan tombol di halaman. Elemen ini siap menerima aksi.",
-            lines: ["<input id='judul' />", "<button onclick='buat()'>", "  Buat Kartu", "</button>"],
+            label: "Tautan & Gambar",
+            say: "Tag a membuat tautan dengan atribut href, sedangkan img menampilkan gambar lewat src dan alt.",
+            lines: ["<a href='...'>Link</a>", "<img src='...' alt='Foto'>"],
             cards: [
-              { k: "Input", v: "Menunggu teks", c: "#7dd3fc" },
-              { k: "Tombol", v: "Aktif", c: "#86efac" }
+              { k: "<a>", v: "Tautan link", c: "#7dd3fc" },
+              { k: "<img>", v: "Tag gambar tunggal", c: "#fcd34d" }
             ]
           },
           {
-            label: "Saat Tombol Ditekan",
-            say: "Begitu tombol diklik, fungsi berjalan. Nilai di dalam input diambil lalu dibungkus elemen baru.",
-            lines: ["const isi = input.value;", "const kartu = divBaru(isi);"],
+            label: "Daftar ul & ol",
+            say: "Gunakan ul untuk daftar poin bulat dan ol untuk daftar berurutan angka, masing-masing memakai li.",
+            lines: ["<ul><li>Poin 1</li></ul>", "<ol><li>Langkah 1</li></ol>"],
             cards: [
-              { k: "Teks Diambil", v: "'Belajar Loop'", c: "#fcd34d" },
-              { k: "Elemen Baru", v: "Siap dipasang", c: "#d8b4fe" }
+              { k: "<ul>", v: "Daftar bulat", c: "#86efac" },
+              { k: "<ol>", v: "Daftar angka", c: "#d8b4fe" }
             ]
           },
           {
-            label: "Tampil di Layar",
-            say: "Kartu langsung diselipkan ke daftar di layar, tanpa memuat ulang seluruh halaman.",
-            lines: ["daftar.prepend(kartu);", "// Selesai tampil!"],
+            label: "Teks Tebal & Miring",
+            say: "Tag strong menebalkan kata penting dan em memberi penekanan miring di dalam kalimat.",
+            lines: ["<strong>Tebal</strong>", "<em>Miring</em>"],
             cards: [
-              { k: "Daftar", v: "1 kartu tampil", c: "#86efac" }
+              { k: "Format", v: "Mudah dibaca", c: "#86efac" }
             ]
           }
         ]
@@ -1516,7 +1517,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
           {
             label: "Memperbarui Isi",
             say: "Saat nilainya berubah, labelnya tetap sama, tapi isinya ikut berganti.",
-            lines: ["saldo = saldo + 25000", "// sekarang 75000"],
+            lines: ["saldo = saldo + 25000", "# sekarang 75000"],
             cards: [
               { k: "saldo baru", v: "75000", c: "#86efac" }
             ]
@@ -1693,8 +1694,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
         const take = Math.max(0, Math.min(line.length, charsToShow - used));
         used += line.length + 1;
         ctx.fillStyle = i === 0 ? "#7dd3fc" : "#86efac";
-        const clipped = line.slice(0, take);
-        ctx.fillText(clipped, codeX + 14, yPos);
+        ctx.fillText(line.slice(0, take), codeX + 14, yPos);
       });
 
       const waveY = codeY + codeH - 12;
@@ -1838,21 +1838,21 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
         beats: [
           {
             label: "Awal",
-            say: `Kita mulai dari dasar ${t}. Siapkan dulu data yang ingin diolah.`,
-            lines: [`<!-- ${t} -->`, "<section class='materi'>"],
+            say: `Kita mulai dari dasar ${t}. Siapkan dulu struktur utama yang ingin dipahami.`,
+            lines: [`<!-- ${t} -->`, "<h1>Judul Dasar</h1>"],
             cards: [{ k: "Topik", v: t.slice(0, 18), c: "#7dd3fc" }]
           },
           {
-            label: "Proses",
-            say: "Setiap bagian disusun berurutan supaya struktur dan alurnya mudah dibaca.",
-            lines: ["  <h2>Judul</h2>", "  <p>Penjelasan singkat</p>"],
-            cards: [{ k: "Alur", v: "Berurutan", c: "#fcd34d" }]
+            label: "Isi",
+            say: "Setiap elemen disusun berurutan supaya alur halaman mudah dibaca.",
+            lines: ["<p>Paragraf penjelasan</p>", "<ul><li>Poin</li></ul>"],
+            cards: [{ k: "Struktur", v: "Berurutan", c: "#fcd34d" }]
           },
           {
             label: "Hasil",
-            say: "Akhirnya elemen tampil di layar sesuai aturan yang kita tulis.",
-            lines: ["</section>"],
-            cards: [{ k: "Status", v: "Selesai", c: "#86efac" }]
+            say: "Hasilnya tampil jelas di layar tanpa tercampur aturan yang rumit.",
+            lines: ["<!-- Selesai -->"],
+            cards: [{ k: "Status", v: "Siap dicoba", c: "#86efac" }]
           }
         ]
       };
@@ -1900,22 +1900,6 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
           { ln: 1, note: "Cek apakah 120000 >= 100000 -> benar (True).", mem: { total: 120000, syarat: "True" }, out: "" },
           { ln: 2, note: "Potongan ditetapkan sebesar 15000.", mem: { total: 120000, potongan: 15000 }, out: "" },
           { ln: 5, note: "Menghitung selisih dan mencetak hasil.", mem: { total: 120000, potongan: 15000 }, out: "Bayar: 105000" }
-        ]
-      },
-      dom: {
-        file: "aksi_kartu.js",
-        code: [
-          "let totalKartu = 0;",
-          "function klikBuat(judul) {",
-          "  totalKartu += 1;",
-          "  tampilKartu(judul);",
-          "}"
-        ],
-        steps: [
-          { ln: 0, note: "Jumlah kartu awal adalah 0.", mem: { totalKartu: 0 }, out: "Menunggu aksi..." },
-          { ln: 1, note: "Tombol ditekan dengan judul 'HTML'.", mem: { totalKartu: 0, judul: "'HTML'" }, out: "Fungsi dipanggil" },
-          { ln: 2, note: "totalKartu naik menjadi 1.", mem: { totalKartu: 1, judul: "'HTML'" }, out: "Fungsi dipanggil" },
-          { ln: 3, note: "Kartu baru muncul di halaman.", mem: { totalKartu: 1, tampil: "Ya" }, out: "[Kartu] HTML" }
         ]
       }
     };
@@ -1997,16 +1981,16 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       });
     });
 
-    let labMode = "web";
-    let labBackup = HTML_STARTER_CODE;
+    let labMode = "html";
+    let labBackup = LESSONS[0].code;
 
-    function switchLabTab(mode) {
-      labMode = mode;
-      document.getElementById("tabWeb").classList.toggle("active", mode === "web");
-      document.getElementById("tabPy").classList.toggle("active", mode === "python");
-      document.getElementById("labFrame").style.display = mode === "web" ? "block" : "none";
-      document.getElementById("labConsole").style.display = mode === "python" ? "block" : "none";
-      document.getElementById("labTitle").textContent = mode === "web" ? "struktur_html_dasar.html" : "latihan.py";
+    function switchLabTab(mode, customFile) {
+      labMode = mode === "python" ? "python" : "html";
+      document.getElementById("tabHtml").classList.toggle("active", labMode === "html");
+      document.getElementById("tabPy").classList.toggle("active", labMode === "python");
+      document.getElementById("labFrame").style.display = labMode === "html" ? "block" : "none";
+      document.getElementById("labConsole").style.display = labMode === "python" ? "block" : "none";
+      document.getElementById("labTitle").textContent = customFile || (labMode === "html" ? "1_kerangka_html.html" : "4_variabel_python.py");
     }
 
     function runPyLight(src) {
@@ -2072,8 +2056,9 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
 
     function runLabNow() {
       const code = document.getElementById("labEditor").value;
-      if (labMode === "web") {
-        document.getElementById("labFrame").srcdoc = code;
+      if (labMode === "html") {
+        const styledPreview = `<style>body{font-family:system-ui,-apple-system,sans-serif;color:#f1f5f9;background:#0b1120;padding:16px;line-height:1.6;}a{color:#4cc9f0;}</style>` + code;
+        document.getElementById("labFrame").srcdoc = styledPreview;
       } else {
         document.getElementById("labConsole").textContent = ">>> Output:\n\n" + runPyLight(code);
       }
@@ -2082,22 +2067,25 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
     function sendToLab(id) {
       const found = allLessons().find(x => x.id === id);
       if (!found) return;
-      switchLabTab(found.mode || "web");
-      document.getElementById("labTitle").textContent = found.file;
+      const mode = found.mode === "python" ? "python" : "html";
+      switchLabTab(mode, found.file);
       document.getElementById("labEditor").value = found.code;
       labBackup = found.code;
       runLabNow();
       document.getElementById("lab").scrollIntoView({ behavior: "smooth" });
     }
 
-    document.getElementById("tabWeb").addEventListener("click", () => {
-      switchLabTab("web");
-      document.getElementById("labEditor").value = HTML_STARTER_CODE;
+    document.getElementById("tabHtml").addEventListener("click", () => {
+      switchLabTab("html", LESSONS[0].file);
+      document.getElementById("labEditor").value = LESSONS[0].code;
+      labBackup = LESSONS[0].code;
       runLabNow();
     });
     document.getElementById("tabPy").addEventListener("click", () => {
-      switchLabTab("python");
-      document.getElementById("labEditor").value = LESSONS[4].code;
+      const pyFirst = LESSONS.find(x => x.track === "python") || LESSONS[3];
+      switchLabTab("python", pyFirst.file);
+      document.getElementById("labEditor").value = pyFirst.code;
+      labBackup = pyFirst.code;
       runLabNow();
     });
     document.getElementById("execLabBtn").addEventListener("click", runLabNow);
@@ -2123,11 +2111,14 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
 
     document.getElementById("heroSnippet").innerHTML = hiCode(
 `<!DOCTYPE html>
-<html>
-  <body>
-    <h1>Halo HTML</h1>
-    <p>Paragraf pertama</p>
-  </body>
+<html lang="id">
+<head>
+  <title>Judul Halaman</title>
+</head>
+<body>
+  <h1>Halo Dunia!</h1>
+  <p>Paragraf pertama saya.</p>
+</body>
 </html>`
     );
 
@@ -2135,7 +2126,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
     renderEpisodes();
     drawStage(0);
     drawSim();
-    document.getElementById("labEditor").value = HTML_STARTER_CODE;
+    document.getElementById("labEditor").value = LESSONS[0].code;
     runLabNow();
   </script>
 </body>
