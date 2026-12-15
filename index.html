@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RakitKode — Belajar Dasar HTML & Logika Kode</title>
+  <title>RakitKode — Belajar HTML, CSS, JavaScript & Python Bertahap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -437,8 +437,10 @@
     }
 
     .b-html { background: rgba(76, 201, 240, 0.15); color: #7dd3fc; border: 1px solid rgba(76, 201, 240, 0.28); }
+    .b-css  { background: rgba(192, 132, 252, 0.15); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.3); }
+    .b-js   { background: rgba(245, 158, 11, 0.15); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.3); }
     .b-py   { background: rgba(74, 222, 128, 0.14); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.25); }
-    .b-cus  { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .b-cus  { background: rgba(244, 114, 182, 0.15); color: #fbcfe8; border: 1px solid rgba(244, 114, 182, 0.3); }
 
     .inline-token {
       background: rgba(255, 255, 255, 0.08);
@@ -818,7 +820,7 @@
     </nav>
 
     <div class="xp-badge">
-      <span id="xpLabel">0/8 Selesai</span>
+      <span id="xpLabel">0/18 Selesai</span>
       <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
     </div>
   </header>
@@ -826,13 +828,13 @@
   <main class="wrap">
     <section class="hero">
       <div class="reveal">
-        <div class="kicker">✦ Belajar Dasar HTML & Logika Bertahap</div>
-        <h1 class="font-serif-display">Pahami dasar HTML satu per satu, <em>tanpa bikin pusing.</em></h1>
+        <div class="kicker">✦ HTML • CSS (Dasar → Rumit) • JS (Dasar → Rumit) • Python</div>
+        <h1 class="font-serif-display">Belajar dari pondasi sederhana, <em>naik bertahap sampai rumit.</em></h1>
         <p>
-          Setiap kartu materi dipisah fokusnya—mulai dari kerangka dokumen HTML, tag teks &amp; judul, sampai tautan, gambar, dan daftar—lengkap dengan penjelasan fungsi tag serta lab uji coba langsung.
+          Tiap materi dipisah fokusnya supaya tidak menumpuk: mulai dari kerangka HTML, lanjut ke CSS dari warna &amp; box model hingga grid, variabel CSS, dan animasi, lalu JavaScript dari variabel &amp; kondisi sampai manipulasi DOM, event, dan state/async.
         </p>
         <div class="cta-row">
-          <a href="#materi" class="btn btn-luminous">Mulai Belajar HTML</a>
+          <a href="#materi" class="btn btn-luminous">Mulai Dari Dasar</a>
           <a href="#video-ai" class="btn btn-frosted">Putar Video AI</a>
           <button type="button" class="btn btn-frosted" id="openMakeCard">+ Buat Kartu</button>
         </div>
@@ -840,8 +842,8 @@
 
       <div class="liquid-glass reveal" style="padding: 22px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <span class="mono" style="font-size:0.78rem; color:var(--text-secondary);">kerangka_html.html</span>
-          <span class="badge-pill b-html">HTML MURNI</span>
+          <span class="mono" style="font-size:0.78rem; color:var(--text-secondary);">alur_belajar.txt</span>
+          <span class="badge-pill b-css">BERTAHAP</span>
         </div>
         <pre class="code-area" style="max-height:none; background:transparent; padding:0;"><code id="heroSnippet"></code></pre>
       </div>
@@ -851,7 +853,7 @@
       <div class="sec-top reveal">
         <div>
           <h2 class="font-serif-display">Kartu Materi Terpisah</h2>
-          <p>Tiap topik berdiri sendiri agar lebih mudah dipahami dan tidak menumpuk.</p>
+          <p>Saring berdasarkan bahasa dan tingkatkan bertahap dari dasar ke konsep yang lebih kompleks.</p>
         </div>
         <button type="button" class="btn btn-frosted btn-sm" id="openMakeCard2">+ Tambah Kartu Materi</button>
       </div>
@@ -859,6 +861,8 @@
       <div class="filter-pills reveal" id="filterPills">
         <button type="button" class="pill-btn active" data-filter="all">Semua</button>
         <button type="button" class="pill-btn" data-filter="html">Dasar HTML</button>
+        <button type="button" class="pill-btn" data-filter="css">CSS (Dasar → Rumit)</button>
+        <button type="button" class="pill-btn" data-filter="js">JavaScript (Dasar → Rumit)</button>
         <button type="button" class="pill-btn" data-filter="python">Dasar Python</button>
         <button type="button" class="pill-btn" data-filter="custom">Kartu Kustom</button>
       </div>
@@ -892,7 +896,7 @@
           </div>
 
           <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-            <input type="text" id="topicInput" class="input-ctrl" style="flex:1; min-width:210px;" placeholder="Bikin animasi topik lain, misal: Tag Daftar ul dan ol..." />
+            <input type="text" id="topicInput" class="input-ctrl" style="flex:1; min-width:210px;" placeholder="Bikin animasi topik lain, misal: CSS Grid vs Flexbox..." />
             <button type="button" class="btn btn-frosted btn-sm" id="makeVidBtn">✦ Rakit Video</button>
           </div>
         </div>
@@ -910,6 +914,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="pill-btn active sim-switch" data-key="loop">Perulangan</button>
           <button type="button" class="pill-btn sim-switch" data-key="branch">Percabangan</button>
+          <button type="button" class="pill-btn sim-switch" data-key="jsState">State &amp; Array JS</button>
         </div>
       </div>
 
@@ -952,7 +957,7 @@
           <p>Ubah isi kode di sebelah kiri, lalu klik Jalankan untuk melihat hasilnya secara langsung.</p>
         </div>
         <div style="display:flex; gap:8px;">
-          <button type="button" class="pill-btn active" id="tabHtml">HTML Murni</button>
+          <button type="button" class="pill-btn active" id="tabWeb">HTML / CSS / JS</button>
           <button type="button" class="pill-btn" id="tabPy">Python</button>
         </div>
       </div>
@@ -1010,12 +1015,14 @@
       <form id="makeForm">
         <div class="field">
           <label for="fTitle">Judul</label>
-          <input type="text" id="fTitle" class="input-ctrl" placeholder="Misal: Tag Tabel HTML" required />
+          <input type="text" id="fTitle" class="input-ctrl" placeholder="Misal: CSS Grid Auto-Fit" required />
         </div>
         <div class="field">
           <label for="fTrack">Jalur</label>
           <select id="fTrack" class="input-ctrl">
             <option value="html">Dasar HTML</option>
+            <option value="css">CSS</option>
+            <option value="js">JavaScript</option>
             <option value="python">Dasar Python</option>
           </select>
         </div>
@@ -1025,7 +1032,7 @@
         </div>
         <div class="field">
           <label for="fCode">Contoh Kode</label>
-          <textarea id="fCode" class="input-ctrl mono" rows="5" placeholder="<h1>Halo HTML</h1>&#10;<p>Paragraf pertama saya.</p>" required></textarea>
+          <textarea id="fCode" class="input-ctrl mono" rows="5" placeholder="<h1>Halo</h1>&#10;<p>Contoh kode.</p>" required></textarea>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px;">
           <button type="button" class="btn btn-frosted" id="cancelMake">Batal</button>
@@ -1053,7 +1060,7 @@
 
     function hiCode(raw) {
       const safe = esc(raw);
-      const re = /(&lt;\/?[a-zA-Z0-9-]+(?:\s+[^&]*?)?&gt;)|(&quot;(?:[^&]|&(?!quot;))*?&quot;|&#39;(?:[^&]|&(?!#39;))*?&#39;)|(\b(?:def|return|if|elif|else|for|while|in|import|from|class|True|False|None)\b)|((?:#|\/\/).*$)|(\b\d+(?:\.\d+)?\b)/gm;
+      const re = /(&lt;\/?[a-zA-Z0-9-]+(?:\s+[^&]*?)?&gt;)|(&quot;(?:[^&]|&(?!quot;))*?&quot;|&#39;(?:[^&]|&(?!#39;))*?&#39;)|(\b(?:def|return|if|elif|else|for|while|in|import|from|class|True|False|None|const|let|var|function|async|await|try|catch)\b)|((?:#|\/\/).*$)|(\b\d+(?:\.\d+)?\b)/gm;
       return safe.replace(re, (m, tag, str, kw, com, num) => {
         if (tag) return `<span class="tok-tag">${tag}</span>`;
         if (str) return `<span class="tok-str">${str}</span>`;
@@ -1073,112 +1080,454 @@
     }
 
     const LESSONS = [
+      /* ================= HTML DASAR ================= */
       {
         id: "html-1-kerangka",
         track: "html",
-        badge: "HTML 1 • KERANGKA",
-        title: "1. Struktur Dasar Dokumen HTML",
-        summary: "Materi terpisah khusus kerangka utama dokumen HTML (`<!DOCTYPE html>`, `<html>`, `<head>`, dan `<body>`) tanpa dicampur CSS/JS.",
+        badge: "HTML 1 • DASAR",
+        title: "1. Kerangka Dasar Dokumen HTML",
+        summary: "Mempelajari kerangka utama file HTML (`<!DOCTYPE html>`, `<html>`, `<head>`, `<body>`) sebagai fondasi halaman.",
         points: [
-          "`<!DOCTYPE html>` — deklarasi di baris paling atas agar browser mengenali standar HTML5.",
-          "`<html>` — pembungkus akar seluruh isi halaman web.",
-          "`<head>` — wadah informasi halaman seperti `<meta charset=\"UTF-8\">` dan `<title>` di tab browser.",
-          "`<body>` — area utama tempat menaruh konten yang tampil di layar browser."
+          "`<!DOCTYPE html>` — menandai dokumen menggunakan standar HTML5.",
+          "`<html>` — pembungkus utama seluruh elemen halaman.",
+          "`<head>` — menyimpan metadata, charset, dan `<title>` tab browser.",
+          "`<body>` — tempat konten yang terlihat di area utama layar."
         ],
-        tip: "Biasakan menulis `<head>` dan `<body>` secara terpisah supaya struktur halaman rapi sejak awal.",
+        tip: "Pahami dulu kerangka HTML ini sebelum mulai menghias tampilan dengan CSS.",
         file: "1_kerangka_html.html",
-        mode: "html",
+        mode: "web",
         code: `<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Judul Halaman Web</title>
+  <title>Kerangka HTML</title>
 </head>
 <body>
   <h1>Halo Dunia!</h1>
-  <p>Ini adalah paragraf pertama saya.</p>
+  <p>Ini struktur dasar dokumen HTML.</p>
 </body>
 </html>`
       },
       {
-        id: "html-2-teks",
+        id: "html-2-teks-list",
         track: "html",
-        badge: "HTML 2 • TEKS",
-        title: "2. Heading (<h1>–<h6>), Paragraf (<p>), & <br>",
-        summary: "Fokus mempelajari cara menulis judul bertingkat, paragraf teks, dan pindah baris menggunakan tag HTML murni.",
+        badge: "HTML 2 • DASAR",
+        title: "2. Heading, Paragraf, Link, Gambar & List",
+        summary: "Mengenal tag teks paling umum (`<h1>`–`<h6>`, `<p>`, `<br>`, `<strong>`, `<em>`, `<a>`, `<img>`, `<ul>`, `<ol>`).",
         points: [
-          "`<h1>` sampai `<h6>` — tag judul (heading), dengan `<h1>` paling besar dan `<h6>` paling kecil.",
-          "`<p>` — membungkus satu paragraf teks agar punya jarak antarblok alami.",
-          "`<br>` — tag tunggal untuk memutus baris ke bawah di dalam teks."
+          "`<h1>`–`<h6>` mengatur tingkat judul; `<p>` membuat paragraf; `<br>` memutus baris.",
+          "`<a>` membuat tautan (`href`), sedangkan `<img>` menampilkan gambar (`src` & `alt`).",
+          "`<ul>` (daftar poin) dan `<ol>` (daftar angka) berisi item `<li>`."
         ],
-        tip: "Gunakan `<h1>` hanya untuk judul utama halaman, lalu lanjutkan ke `<h2>` atau `<h3>` untuk subjudul.",
-        file: "2_teks_dan_heading.html",
-        mode: "html",
+        tip: "Selalu isi atribut `alt` pada `<img>` agar teks alternatif tetap terbaca.",
+        file: "2_elemen_html.html",
+        mode: "web",
         code: `<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Judul & Paragraf</title>
+  <title>Tag Dasar HTML</title>
 </head>
 <body>
   <h1>Judul Utama</h1>
-  <h2>Subjudul Bagian</h2>
-  <p>Paragraf pertama berisi penjelasan singkat.</p>
-  <p>Baris satu<br>Baris dua setelah tag br.</p>
+  <h2>Subjudul</h2>
+  <p>Teks ini punya <strong>tebal</strong>, <em>miring</em>, dan<br>pindah baris.</p>
+  <p><a href="https://example.com">Buka Link Contoh</a></p>
+  <ul>
+    <li>Poin A</li>
+    <li>Poin B</li>
+  </ul>
 </body>
 </html>`
+      },
+
+      /* ================= CSS: DARI DASAR SAMPAI RUMIT ================= */
+      {
+        id: "css-1-dasar",
+        track: "css",
+        badge: "CSS 1 • DASAR",
+        title: "3. Selector, Warna & Tipografi Dasar",
+        summary: "Belajar memilih elemen (`tag`, `.class`, `#id`) lalu mengatur warna teks, latar belakang, ukuran huruf, dan jarak baris.",
+        points: [
+          "Sintaks CSS terdiri dari `selector { properti: nilai; }`.",
+          "Class (`.nama`) cocok dipakai berulang pada banyak elemen; ID (`#nama`) untuk satu elemen unik.",
+          "`color`, `background-color`, `font-size`, dan `line-height` membentuk keterbacaan teks."
+        ],
+        tip: "Utamakan `.class` untuk styling berulang agar kode CSS mudah dirawat.",
+        file: "3_css_dasar.html",
+        mode: "web",
+        code: `<style>
+  .kartu-dasar {
+    background-color: #111827;
+    color: #f8fafc;
+    padding: 18px;
+    border-radius: 12px;
+  }
+  .judul-biru {
+    color: #38bdf8;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .teks-rapih {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+</style>
+<div class="kartu-dasar">
+  <h2 class="judul-biru">CSS Dasar: Warna &amp; Teks</h2>
+  <p class="teks-rapih">Class <code>.judul-biru</code> dan <code>.teks-rapih</code> mengatur gaya elemen tanpa mengubah isi HTML.</p>
+</div>`
       },
       {
-        id: "html-3-elemen",
-        track: "html",
-        badge: "HTML 3 • ELEMEN",
-        title: "3. Tautan (<a>), Gambar (<img>), List, & Format Teks",
-        summary: "Mengenal tag HTML murni untuk membuat link, menampilkan gambar, menyusun daftar berpoin/bernomor, serta menebalkan/memiringkan teks.",
+        id: "css-2-box-model",
+        track: "css",
+        badge: "CSS 2 • DASAR-MENENGAH",
+        title: "4. CSS Box Model & box-sizing: border-box",
+        summary: "Memahami 4 lapisan kotak setiap elemen: `content`, `padding` (jarak dalam), `border` (bingkai), dan `margin` (jarak luar).",
         points: [
-          "`<a href=\"...\">` — membuat tautan (link) ke halaman atau situs lain.",
-          "`<img src=\"...\" alt=\"...\">` — tag tunggal untuk menampilkan gambar beserta teks alternatif.",
-          "`<ul>` & `<ol>` dengan `<li>` — daftar poin bulat (`ul`) atau daftar bernomor (`ol`).",
-          "`<strong>` & `<em>` — menebalkan teks penting atau memiringkan penekanan."
+          "`padding` menambah ruang di dalam bingkai; `margin` memberi jarak antar-elemen di luar bingkai.",
+          "Tanpa `box-sizing: border-box`, `padding` dan `border` akan menambah lebar total elemen di luar `width`.",
+          "Memasang `* { box-sizing: border-box; }` mencegah elemen meluber dari wadahnya."
         ],
-        tip: "Selalu isi atribut `alt` pada `<img>` agar maksud gambar tetap jelas walau gambar gagal dimuat.",
-        file: "3_link_gambar_list.html",
-        mode: "html",
-        code: `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <title>Link, Gambar & Daftar</title>
-</head>
-<body>
-  <h1>Elemen Dasar HTML</h1>
-  <p>Teks ini memakai <strong>tebal</strong> dan <em>miring</em>.</p>
-  <p><a href="https://example.com">Kunjungi Contoh Situs</a></p>
-  <img src="https://via.placeholder.com/220x90?text=Contoh+Gambar" alt="Contoh gambar placeholder" />
-  <h3>Daftar Belanja (ul)</h3>
-  <ul>
-    <li>Poin 1</li>
-    <li>Poin 2</li>
-  </ul>
-  <h3>Urutan Langkah (ol)</h3>
-  <ol>
-    <li>Buka editor</li>
-    <li>Tulis tag HTML</li>
-  </ol>
-</body>
-</html>`
+        tip: "Selalu pasang `box-sizing: border-box` di awal stylesheet agar ukuran kotak akurat.",
+        file: "4_css_box_model.html",
+        mode: "web",
+        code: `<style>
+  * { box-sizing: border-box; }
+  .luar {
+    width: 260px;
+    background: #0f172a;
+    border: 2px dashed #38bdf8;
+    padding: 10px;
+  }
+  .kotak-box {
+    width: 100%;
+    padding: 16px;
+    margin-top: 8px;
+    border: 3px solid #4ade80;
+    background: #1e293b;
+    color: #f8fafc;
+  }
+</style>
+<div class="luar">
+  <div class="kotak-box">Lebar tetap 100% wadah meski ada padding &amp; border.</div>
+</div>`
       },
+      {
+        id: "css-3-flexbox-grid",
+        track: "css",
+        badge: "CSS 3 • MENENGAH",
+        title: "5. Flexbox & CSS Grid Responsif",
+        summary: "Mengatur tata letak satu baris/kolom dengan `display: flex` dan tata letak dua dimensi responsif dengan `display: grid`.",
+        points: [
+          "`display: flex` dengan `justify-content` & `align-items` memudahkan penyelarasan baris atau kolom.",
+          "`display: grid` dengan `repeat(auto-fit, minmax(150px, 1fr))` menyesuaikan jumlah kolom otomatis sesuai lebar layar.",
+          "`gap` memberi jarak antar-item tanpa margin ganjil di tepi."
+        ],
+        tip: "Pakai Flexbox untuk bar navigasi/deretan tombol, dan Grid untuk susunan kartu atau halaman.",
+        file: "5_css_flex_grid.html",
+        mode: "web",
+        code: `<style>
+  .bar-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111827;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .grid-kartu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .item-g {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+</style>
+<div class="bar-flex"><span>Flex Header</span><span>Kanan</span></div>
+<div class="grid-kartu">
+  <div class="item-g">Kolom 1</div>
+  <div class="item-g">Kolom 2</div>
+  <div class="item-g">Kolom 3</div>
+</div>`
+      },
+      {
+        id: "css-4-posisi-zindex",
+        track: "css",
+        badge: "CSS 4 • MENENGAH-LANJUT",
+        title: "6. Position (relative, absolute, sticky) & z-index",
+        summary: "Mengontrol posisi elemen secara presisi dan urutan tumpukan lapisan (`z-index`) saat halaman di-scroll.",
+        points: [
+          "`position: relative` menggeser elemen dari posisi normalnya sekaligus menjadi acuan `position: absolute` di dalamnya.",
+          "`position: sticky` menempel di batas tertentu (misal `top: 0`) saat di-scroll.",
+          "`z-index` menentukan elemen mana yang tampil di depan ketika saling tumpang tindih."
+        ],
+        tip: "`z-index` hanya bekerja pada elemen yang punya `position` selain `static` atau item flex/grid.",
+        file: "6_css_position.html",
+        mode: "web",
+        code: `<style>
+  .wadah-rel {
+    position: relative;
+    height: 150px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 16px;
+    color: #f8fafc;
+  }
+  .lencana-abs {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    background: #f59e0b;
+    color: #111827;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+</style>
+<div class="wadah-rel">
+  <span class="lencana-abs">BARU</span>
+  <h3>Wadah Relative</h3>
+  <p>Lencana di pojok kanan atas ditempatkan dengan <code>position: absolute</code>.</p>
+</div>`
+      },
+      {
+        id: "css-5-rumit-glass-anim",
+        track: "css",
+        badge: "CSS 5 • RUMIT",
+        title: "7. CSS Variables, Glassmorphism & @keyframes",
+        summary: "Menggabungkan Custom Properties (`--var`), `backdrop-filter: blur(...)`, `cubic-bezier`, dan animasi `@keyframes`.",
+        points: [
+          "Variabel CSS di `:root` (`--aksen: #4cc9f0`) memungkinkan perubahan tema terpusat lewat `var(--aksen)`.",
+          "`backdrop-filter: blur(...)` dan border semi-transparan menciptakan efek kaca buram di atas latar bercahaya.",
+          "`@keyframes` + `transform` (GPU-friendly) menjalankan animasi halus tanpa memicu layout ulang berat."
+        ],
+        tip: "Utamakan menganimasikan `transform` dan `opacity` daripada `top`/`left`/`width` agar animasi tetap 60fps.",
+        file: "7_css_rumit_animasi.html",
+        mode: "web",
+        code: `<style>
+  :root {
+    --glow: #4cc9f0;
+    --glass: rgba(255, 255, 255, 0.08);
+  }
+  @keyframes mengambang {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+  .panggung-kaca {
+    padding: 24px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(76,201,240,0.22), rgba(192,132,252,0.18));
+  }
+  .kaca-anim {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    padding: 16px;
+    border-radius: 14px;
+    color: #fff;
+    animation: mengambang 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+</style>
+<div class="panggung-kaca">
+  <div class="kaca-anim">
+    <strong>CSS Rumit: Custom Var + Blur + Keyframes</strong>
+    <p>Menggabungkan variabel CSS, kaca transparan, dan gerak mengambang halus.</p>
+  </div>
+</div>`
+      },
+
+      /* ================= JAVASCRIPT: DARI DASAR SAMPAI RUMIT ================= */
+      {
+        id: "js-1-dasar-variabel",
+        track: "js",
+        badge: "JS 1 • DASAR",
+        title: "8. Variabel (const / let), Tipe Data & Operator",
+        summary: "Mengenal `const` (nilai tetap) dan `let` (nilai bisa berubah), tipe data string/number/boolean, serta operator aritmetika & perbandingan.",
+        points: [
+          "Gunakan `const` secara default, dan pakai `let` hanya jika nilai variabel akan berubah.",
+          "Template literal `` `Halo ${nama}` `` memudahkan menyisipkan ekspresi ke dalam teks.",
+          "Gunakan `===` untuk perbandingan ketat (nilai dan tipe data sama)."
+        ],
+        tip: "Hindari `var` pada kode modern karena cakupan scope-nya lebih rawan membingungkan.",
+        file: "8_js_dasar.html",
+        mode: "web",
+        code: `<div id="out-js1" style="color:#f8fafc;font-family:monospace;"></div>
+<script>
+  const nama = "Raka";
+  let poin = 50;
+  poin += 25;
+  const lulus = poin >= 70;
+  document.getElementById("out-js1").innerHTML =
+    "Nama: " + nama + "<br>Poin: " + poin + "<br>Status >= 70: " + lulus;
+<\/script>`
+      },
+      {
+        id: "js-2-kondisi-loop",
+        track: "js",
+        badge: "JS 2 • DASAR",
+        title: "9. Percabangan (if/else) & Perulangan (for)",
+        summary: "Mengambil keputusan berdasarkan kondisi logika dan mengulang langkah beruntun menggunakan `for`.",
+        points: [
+          "`if (kondisi) { ... } else if (...) { ... } else { ... }` memilih cabang kode yang dijalankan.",
+          "`for (let i = 1; i <= 5; i++)` mengulang blok kode sebanyak 5 kali.",
+          "Operator logika `&&` (DAN) dan `||` (ATAU) menggabungkan beberapa syarat."
+        ],
+        tip: "Cek selalu batas akhir kondisi loop agar tidak terjadi infinite loop.",
+        file: "9_js_kondisi_loop.html",
+        mode: "web",
+        code: `<ul id="daftar-hit" style="color:#86efac;font-family:monospace;"></ul>
+<script>
+  const target = document.getElementById("daftar-hit");
+  for (let i = 1; i <= 4; i++) {
+    const label = i % 2 === 0 ? "Genap" : "Ganjil";
+    const li = document.createElement("li");
+    li.textContent = "Angka " + i + " -> " + label;
+    target.appendChild(li);
+  }
+<\/script>`
+      },
+      {
+        id: "js-3-fungsi-array-obj",
+        track: "js",
+        badge: "JS 3 • MENENGAH",
+        title: "10. Fungsi, Array (.map/.filter) & Object",
+        summary: "Mengorganisir logika ke dalam fungsi, menyimpan data terstruktur di `Object`, dan mengolah `Array` dengan `map` serta `filter`.",
+        points: [
+          "Fungsi menerima parameter input dan mengembalikan nilai lewat `return`.",
+          "`Object` menyimpan pasangan `key: value`, contoh `{ judul: 'HTML', selesai: true }`.",
+          "`array.filter(...)` menyaring item sesuai syarat; `array.map(...)` mengubah bentuk tiap item."
+        ],
+        tip: "`map` dan `filter` tidak merusak array asli, sehingga aman untuk mengolah data state.",
+        file: "10_js_array_object.html",
+        mode: "web",
+        code: `<pre id="out-js3" style="color:#fde68a;font-family:monospace;"></pre>
+<script>
+  const tugas = [
+    { judul: "Belajar Tag HTML", beres: true },
+    { judul: "Latihan CSS Grid", beres: false },
+    { judul: "Pahami Array JS", beres: true }
+  ];
+  const hitungRingkasan = (list) => {
+    const selesai = list.filter(item => item.beres).map(item => item.judul);
+    return { total: list.length, selesai };
+  };
+  document.getElementById("out-js3").textContent =
+    JSON.stringify(hitungRingkasan(tugas), null, 2);
+<\/script>`
+      },
+      {
+        id: "js-4-dom-event",
+        track: "js",
+        badge: "JS 4 • MENENGAH-LANJUT",
+        title: "11. Manipulasi DOM, Event Listener & Event Delegation",
+        summary: "Menghubungkan kode JavaScript dengan elemen halaman (`querySelector`, `textContent`, `classList`) dan menangani event klik/input secara efisien.",
+        points: [
+          "`addEventListener('click', ...)` mendengarkan interaksi pengguna tanpa mencampur event ke atribut HTML.",
+          "`classList.toggle(...)` menambah atau menghapus class CSS untuk mengubah tampilan dinamis.",
+          "Event delegation menaruh satu listener pada wadah induk lalu memeriksa `event.target.closest(...)`."
+        ],
+        tip: "Event delegation sangat efektif untuk daftar item yang bisa bertambah/berkurang secara dinamis.",
+        file: "11_js_dom_event.html",
+        mode: "web",
+        code: `<style>
+  .chip { display:inline-block; padding:6px 12px; margin:4px; border-radius:999px; background:#1e293b; color:#e2e8f0; cursor:pointer; border:1px solid #475569; }
+  .chip.aktif { background:#4cc9f0; color:#041017; font-weight:700; }
+</style>
+<div id="wadah-chip">
+  <button type="button" class="chip">DOM</button>
+  <button type="button" class="chip">Event</button>
+  <button type="button" class="chip">Delegation</button>
+</div>
+<p id="status-chip" style="color:#cbd5e1;margin-top:10px;font-family:monospace;">Klik salah satu chip</p>
+<script>
+  const wadah = document.getElementById("wadah-chip");
+  const status = document.getElementById("status-chip");
+  wadah.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    btn.classList.toggle("aktif");
+    const aktif = [...wadah.querySelectorAll(".chip.aktif")].map(b => b.textContent);
+    status.textContent = "Terpilih: " + (aktif.length ? aktif.join(", ") : "tidak ada");
+  });
+<\/script>`
+      },
+      {
+        id: "js-5-rumit-state-async",
+        track: "js",
+        badge: "JS 5 • RUMIT",
+        title: "12. State Pattern, localStorage & async/await + try/catch",
+        summary: "Menyusun alur aplikasi yang lebih kompleks: menyimpan state terpusat, persistensi `localStorage` dengan `JSON`, serta alur asinkron `async/await` & error handling `try/catch`.",
+        points: [
+          "Pisahkan data (`state`) dari fungsi render tampilan agar perubahan data mudah dilacak.",
+          "`JSON.stringify` dan `JSON.parse` dipakai untuk menyimpan/membaca objek atau array di `localStorage`.",
+          "`async/await` bersama `try { ... } catch (err) { ... }` menangani operasi waktu/jaringan dan error secara terstruktur."
+        ],
+        tip: "Selalu bungkus `JSON.parse` dan `await` dengan `try/catch` agar aplikasi tidak macet saat data rusak atau gagal dimuat.",
+        file: "12_js_rumit_state_async.html",
+        mode: "web",
+        code: `<button type="button" id="btn-simpan-state" style="padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700;">Tambah &amp; Simbolik Fetch</button>
+<pre id="log-rumit" style="color:#86efac;margin-top:10px;font-family:monospace;white-space:pre-wrap;"></pre>
+<script>
+  const state = { hitungan: 0, pesan: "Siap" };
+  const logEl = document.getElementById("log-rumit");
+
+  function ambilDataSimulasi(sukses) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (sukses) resolve("Data sinkron diterima");
+        else reject(new Error("Koneksi terputus"));
+      }, 250);
+    });
+  }
+
+  function renderState() {
+    logEl.textContent = JSON.stringify(state, null, 2);
+  }
+
+  document.getElementById("btn-simpan-state").addEventListener("click", async () => {
+    state.hitungan += 1;
+    state.pesan = "Memproses...";
+    renderState();
+    try {
+      const hasil = await ambilDataSimulasi(true);
+      localStorage.setItem("rk_demo_state", JSON.stringify(state));
+      state.pesan = hasil;
+    } catch (err) {
+      state.pesan = "Error: " + err.message;
+    }
+    renderState();
+  });
+
+  renderState();
+<\/script>`
+      },
+
+      /* ================= PYTHON DASAR ================= */
       {
         id: "py-1-variabel",
         track: "python",
-        badge: "PYTHON 1 • VARIABEL",
-        title: "4. Variabel & f-string di Python",
-        summary: "Menyimpan data ke variabel dan menampilkannya ke layar menggunakan `print()` serta `f\"...\"`.",
+        badge: "PYTHON 1 • DASAR",
+        title: "13. Variabel & f-string di Python",
+        summary: "Menyimpan nilai ke variabel dan mencetaknya ke layar menggunakan `print()` serta `f\"...\"`.",
         points: [
-          "Variabel menyimpan nilai seperti teks (`str`) atau angka (`int`).",
-          "`f\"...\"` memudahkan menyisipkan variabel langsung di dalam tanda kutip."
+          "Python tidak memakai titik koma di akhir baris dan menentukan blok kode lewat indentasi.",
+          "`f\"...\"` menyisipkan ekspresi langsung ke dalam string."
         ],
-        tip: "Gunakan nama variabel huruf kecil dengan garis bawah (`_`), contoh: `harga_barang`.",
-        file: "4_variabel_python.py",
+        tip: "Gunakan 4 spasi untuk setiap tingkat indentasi di Python.",
+        file: "13_variabel_python.py",
         mode: "python",
         code: `item = "Buku Catatan"
 harga = 45000
@@ -1190,16 +1539,16 @@ print(f"{qty}x {item} = Rp {total}")`
       {
         id: "py-2-kondisi",
         track: "python",
-        badge: "PYTHON 2 • KONDISI",
-        title: "5. Logika Percabangan if / elif / else",
-        summary: "Mengatur keputusan program berdasarkan kondisi tertentu dengan indentasi spasi yang konsisten.",
+        badge: "PYTHON 2 • DASAR",
+        title: "14. Logika Percabangan if / elif / else",
+        summary: "Menentukan alur program berdasarkan kondisi tertentu dengan `if`, `elif`, dan `else`.",
         points: [
           "`if` mengecek syarat pertama.",
-          "`elif` mengecek syarat alternatif jika `if` bernilai salah.",
-          "`else` berjalan jika semua syarat sebelumnya tidak terpenuhi."
+          "`elif` mengecek syarat alternatif.",
+          "`else` berjalan jika semua kondisi sebelumnya tidak terpenuhi."
         ],
-        tip: "Jangan mencampur spasi dan Tab dalam satu blok yang sama agar tidak kena `IndentationError`.",
-        file: "5_kondisi_python.py",
+        tip: "Jangan lupa tanda titik dua `:` di akhir baris `if`, `elif`, dan `else`.",
+        file: "14_kondisi_python.py",
         mode: "python",
         code: `persen_tercapai = 80
 
@@ -1215,15 +1564,15 @@ print(f"Progres {persen_tercapai}%: {status}")`
       {
         id: "py-3-loop",
         track: "python",
-        badge: "PYTHON 3 • LOOP",
-        title: "6. Perulangan for & Akumulasi Nilai",
-        summary: "Mengulang langkah hitung secara otomatis menggunakan `for` dan `range(...)`.",
+        badge: "PYTHON 3 • DASAR",
+        title: "15. Perulangan for & Akumulasi Nilai",
+        summary: "Mengulang langkah secara otomatis menggunakan `for` dan `range(...)`.",
         points: [
-          "`range(1, 5)` menghasilkan angka berurutan `1, 2, 3, 4`.",
-          "Variabel penampung diperbarui pada tiap putaran loop."
+          "`range(1, 5)` menghasilkan angka `1, 2, 3, 4`.",
+          "Variabel penampung diperbarui di tiap iterasi."
         ],
-        tip: "Angka batas akhir pada `range(awal, akhir)` tidak ikut dihitung.",
-        file: "6_loop_python.py",
+        tip: "Nilai akhir `range` bersifat eksklusif (tidak ikut terproses).",
+        file: "15_loop_python.py",
         mode: "python",
         code: `saldo = 0
 for hari in range(1, 5):
@@ -1233,19 +1582,18 @@ for hari in range(1, 5):
       {
         id: "py-4-koleksi",
         track: "python",
-        badge: "PYTHON 4 • KOLEKSI",
-        title: "7. List & Dictionary Terstruktur",
-        summary: "Menyimpan banyak data dalam `list` dan pasangan kunci-nilai dalam `dictionary`.",
+        badge: "PYTHON 4 • DASAR",
+        title: "16. List & Dictionary Terstruktur",
+        summary: "Menyimpan kumpulan data berurutan di `list` dan pasangan kunci-nilai di `dictionary`.",
         points: [
-          "`list` memakai tanda kurung siku `[...]`, cocok untuk urutan item.",
-          "`dictionary` memakai kurung kurawal `{\"kunci\": nilai}` agar data mudah dibaca."
+          "`list` memakai `[...]`, sedangkan `dictionary` memakai `{\"key\": value}`."
         ],
-        tip: "Akses isi dictionary menggunakan nama kuncinya, misalnya `row['topik']`.",
-        file: "7_koleksi_python.py",
+        tip: "Cocok dipakai saat mengolah data daftar catatan atau respons JSON.",
+        file: "16_koleksi_python.py",
         mode: "python",
         code: `catatan = [
     {"topik": "HTML", "paham": "Ya"},
-    {"topik": "Python", "paham": "Proses"}
+    {"topik": "CSS", "paham": "Proses"}
 ]
 
 for row in catatan:
@@ -1254,15 +1602,15 @@ for row in catatan:
       {
         id: "py-5-fungsi",
         track: "python",
-        badge: "PYTHON 5 • FUNGSI",
-        title: "8. Membuat Fungsi dengan def",
-        summary: "Membungkus rumus atau langkah yang sering dipakai ke dalam fungsi agar tidak tulis ulang kode.",
+        badge: "PYTHON 5 • DASAR",
+        title: "17. Membuat Fungsi dengan def",
+        summary: "Membungkus logika perhitungan ke dalam fungsi `def` agar bisa dipakai ulang dengan `return`.",
         points: [
-          "`def nama_fungsi(parameter):` mendefinisikan fungsi baru.",
-          "`return` mengembalikan hasil hitung ke pemanggil fungsi."
+          "`def nama_fungsi(param):` membuat fungsi baru.",
+          "`return` mengembalikan hasil ke pemanggil."
         ],
-        tip: "Pisahkan fungsi hitung dengan `print()` agar hasilnya fleksibel dipakai di tempat lain.",
-        file: "8_fungsi_python.py",
+        tip: "Pisahkan fungsi hitung dari `print()` agar hasilnya mudah dipakai ulang.",
+        file: "17_fungsi_python.py",
         mode: "python",
         code: `def setelah_potongan(harga, persen):
     return harga - (harga * persen / 100)
@@ -1272,13 +1620,21 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       }
     ];
 
-    let doneList = JSON.parse(localStorage.getItem("rk_v5_done") || "[]");
-    let customList = JSON.parse(localStorage.getItem("rk_v5_custom") || "[]");
+    let doneList = JSON.parse(localStorage.getItem("rk_v6_done") || "[]");
+    let customList = JSON.parse(localStorage.getItem("rk_v6_custom") || "[]");
     let activeFilter = "all";
     let modalTarget = null;
 
     function allLessons() {
       return [...LESSONS, ...customList];
+    }
+
+    function badgeClassFor(item) {
+      if (item.isCustom) return "b-cus";
+      if (item.track === "html") return "b-html";
+      if (item.track === "css") return "b-css";
+      if (item.track === "js") return "b-js";
+      return "b-py";
     }
 
     function syncXP() {
@@ -1304,7 +1660,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
 
       grid.innerHTML = items.map(item => {
         const done = doneList.includes(item.id);
-        const cls = item.isCustom ? "b-cus" : (item.track === "html" ? "b-html" : "b-py");
+        const cls = badgeClassFor(item);
         return `
           <article class="liquid-glass card-item ${done ? "done-card" : ""}" data-id="${esc(item.id)}">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -1351,7 +1707,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       modalTarget = item;
       const badge = document.getElementById("mBadge");
       badge.textContent = item.badge;
-      badge.className = "badge-pill " + (item.isCustom ? "b-cus" : (item.track === "html" ? "b-html" : "b-py"));
+      badge.className = "badge-pill " + badgeClassFor(item);
       document.getElementById("mTitle").textContent = item.title;
       document.getElementById("mSummary").innerHTML = fmtText(item.summary);
 
@@ -1380,7 +1736,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       const idx = doneList.indexOf(modalTarget.id);
       if (idx === -1) doneList.push(modalTarget.id);
       else doneList.splice(idx, 1);
-      localStorage.setItem("rk_v5_done", JSON.stringify(doneList));
+      localStorage.setItem("rk_v6_done", JSON.stringify(doneList));
       openLessonModal(modalTarget.id);
       renderLessons();
     });
@@ -1413,20 +1769,21 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       const code = document.getElementById("fCode").value;
       if (!title || !summary || !code) return;
 
+      const isPy = track === "python";
       customList.unshift({
         id: "cus-" + Date.now(),
         track,
         isCustom: true,
-        badge: track === "html" ? "HTML KUSTOM" : "PYTHON KUSTOM",
+        badge: track.toUpperCase() + " KUSTOM",
         title,
         summary,
         points: [summary],
         tip: "Kartu catatan buatanmu sendiri.",
-        file: track === "html" ? "catatan.html" : "catatan.py",
-        mode: track,
+        file: isPy ? "catatan.py" : "catatan.html",
+        mode: isPy ? "python" : "web",
         code
       });
-      localStorage.setItem("rk_v5_custom", JSON.stringify(customList));
+      localStorage.setItem("rk_v6_custom", JSON.stringify(customList));
       e.target.reset();
       toggleMakeModal(false);
       renderLessons();
@@ -1468,66 +1825,65 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
         ]
       },
       {
-        id: "ep-html-tag",
-        title: "Link, Gambar & Daftar HTML",
+        id: "ep-css-bertahap",
+        title: "CSS: Box Model ke Grid & Animasi",
         dur: "00:21",
         beats: [
           {
-            label: "Tautan & Gambar",
-            say: "Tag a membuat tautan dengan atribut href, sedangkan img menampilkan gambar lewat src dan alt.",
-            lines: ["<a href='...'>Link</a>", "<img src='...' alt='Foto'>"],
+            label: "Dasar & Box Model",
+            say: "CSS dasar mengatur warna dan jarak lewat padding, border, dan margin dengan box-sizing border-box.",
+            lines: ["* { box-sizing: border-box; }", ".box { padding: 16px; }"],
             cards: [
-              { k: "<a>", v: "Tautan link", c: "#7dd3fc" },
-              { k: "<img>", v: "Tag gambar tunggal", c: "#fcd34d" }
+              { k: "padding", v: "Ruang dalam", c: "#7dd3fc" },
+              { k: "margin", v: "Ruang luar", c: "#fcd34d" }
             ]
           },
           {
-            label: "Daftar ul & ol",
-            say: "Gunakan ul untuk daftar poin bulat dan ol untuk daftar berurutan angka, masing-masing memakai li.",
-            lines: ["<ul><li>Poin 1</li></ul>", "<ol><li>Langkah 1</li></ol>"],
+            label: "Flex & Grid",
+            say: "Untuk tata letak modern, flex menata satu arah sedangkan grid menyusun baris dan kolom responsif.",
+            lines: [".grid {", "  display: grid;", "  gap: 12px;", "}"],
             cards: [
-              { k: "<ul>", v: "Daftar bulat", c: "#86efac" },
-              { k: "<ol>", v: "Daftar angka", c: "#d8b4fe" }
+              { k: "display", v: "grid / flex", c: "#d8b4fe" }
             ]
           },
           {
-            label: "Teks Tebal & Miring",
-            say: "Tag strong menebalkan kata penting dan em memberi penekanan miring di dalam kalimat.",
-            lines: ["<strong>Tebal</strong>", "<em>Miring</em>"],
+            label: "Variabel & Keyframes",
+            say: "Pada tahap lebih lanjut, variabel CSS dan keyframes membuat tema dan animasi lebih terstruktur.",
+            lines: ["--aksen: #4cc9f0;", "@keyframes gerak { ... }"],
             cards: [
-              { k: "Format", v: "Mudah dibaca", c: "#86efac" }
+              { k: "Level", v: "Dasar → Rumit", c: "#86efac" }
             ]
           }
         ]
       },
       {
-        id: "ep-var",
-        title: "Variabel Seperti Label Rak",
+        id: "ep-js-bertahap",
+        title: "JS: Variabel, DOM & State/Async",
         dur: "00:21",
         beats: [
           {
-            label: "Menyimpan Nilai",
-            say: "Bayangkan variabel seperti label nama yang menempel pada nilai yang sedang kamu simpan.",
-            lines: ["saldo = 50000", "target = 200000"],
+            label: "Dasar Logika JS",
+            say: "JavaScript dasar memakai const dan let, kondisi if-else, serta perulangan for dan fungsi.",
+            lines: ["const skor = 80;", "if (skor >= 75) { ... }"],
             cards: [
-              { k: "saldo", v: "50000", c: "#7dd3fc" },
-              { k: "target", v: "200000", c: "#fcd34d" }
+              { k: "const / let", v: "Simpan nilai", c: "#7dd3fc" },
+              { k: "if / for", v: "Alur logika", c: "#fcd34d" }
             ]
           },
           {
-            label: "Memperbarui Isi",
-            say: "Saat nilainya berubah, labelnya tetap sama, tapi isinya ikut berganti.",
-            lines: ["saldo = saldo + 25000", "# sekarang 75000"],
+            label: "Array & DOM Event",
+            say: "Selanjutnya data array dan object diolah lalu dihubungkan ke elemen layar lewat event listener.",
+            lines: ["el.addEventListener('click', () => {", "  items.filter(...);", "});"],
             cards: [
-              { k: "saldo baru", v: "75000", c: "#86efac" }
+              { k: "DOM", v: "Interaksi layar", c: "#86efac" }
             ]
           },
           {
-            label: "Menampilkan Teks",
-            say: "Dengan f-string, nilai variabel bisa langsung diselipkan ke kalimat.",
-            lines: ["print(f'Saldo: {saldo}')"],
+            label: "State & Async",
+            say: "Di tahap lebih kompleks, state dikelola rapi bersama localStorage serta async-await dan try-catch.",
+            lines: ["async function muat() {", "  try { await ... } catch(e) {}", "}"],
             cards: [
-              { k: "Output", v: "Saldo: 75000", c: "#d8b4fe" }
+              { k: "Async", v: "Proses bertahap", c: "#d8b4fe" }
             ]
           }
         ]
@@ -1839,19 +2195,19 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
           {
             label: "Awal",
             say: `Kita mulai dari dasar ${t}. Siapkan dulu struktur utama yang ingin dipahami.`,
-            lines: [`<!-- ${t} -->`, "<h1>Judul Dasar</h1>"],
+            lines: [`/* ${t} */`, ".wadah { display: flex; }"],
             cards: [{ k: "Topik", v: t.slice(0, 18), c: "#7dd3fc" }]
           },
           {
-            label: "Isi",
-            say: "Setiap elemen disusun berurutan supaya alur halaman mudah dibaca.",
-            lines: ["<p>Paragraf penjelasan</p>", "<ul><li>Poin</li></ul>"],
-            cards: [{ k: "Struktur", v: "Berurutan", c: "#fcd34d" }]
+            label: "Proses",
+            say: "Setiap aturan dan langkah disusun berurutan supaya mudah diikuti.",
+            lines: ["const hasil = proses();", "render(hasil);"],
+            cards: [{ k: "Alur", v: "Bertahap", c: "#fcd34d" }]
           },
           {
             label: "Hasil",
-            say: "Hasilnya tampil jelas di layar tanpa tercampur aturan yang rumit.",
-            lines: ["<!-- Selesai -->"],
+            say: "Hasilnya tampil jelas di layar dan siap diuji langsung di lab.",
+            lines: ["/* Selesai */"],
             cards: [{ k: "Status", v: "Siap dicoba", c: "#86efac" }]
           }
         ]
@@ -1900,6 +2256,21 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
           { ln: 1, note: "Cek apakah 120000 >= 100000 -> benar (True).", mem: { total: 120000, syarat: "True" }, out: "" },
           { ln: 2, note: "Potongan ditetapkan sebesar 15000.", mem: { total: 120000, potongan: 15000 }, out: "" },
           { ln: 5, note: "Menghitung selisih dan mencetak hasil.", mem: { total: 120000, potongan: 15000 }, out: "Bayar: 105000" }
+        ]
+      },
+      jsState: {
+        file: "state_tugas.js",
+        code: [
+          "let selesai = 0;",
+          "const items = ['HTML', 'CSS', 'JS'];",
+          "selesai = items.length;",
+          "console.log('Modul:', selesai);"
+        ],
+        steps: [
+          { ln: 0, note: "Inisialisasi state 'selesai' = 0.", mem: { selesai: 0 }, out: "" },
+          { ln: 1, note: "Membuat array 'items' berisi 3 topik.", mem: { selesai: 0, items: "[3 item]" }, out: "" },
+          { ln: 2, note: "Menghitung panjang array menjadi 3.", mem: { selesai: 3, items: "[3 item]" }, out: "" },
+          { ln: 3, note: "Mencetak jumlah modul ke konsol.", mem: { selesai: 3, items: "[3 item]" }, out: "Modul: 3" }
         ]
       }
     };
@@ -1981,16 +2352,30 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       });
     });
 
-    let labMode = "html";
+    let labMode = "web";
     let labBackup = LESSONS[0].code;
 
     function switchLabTab(mode, customFile) {
-      labMode = mode === "python" ? "python" : "html";
-      document.getElementById("tabHtml").classList.toggle("active", labMode === "html");
+      labMode = mode === "python" ? "python" : "web";
+      document.getElementById("tabWeb").classList.toggle("active", labMode === "web");
       document.getElementById("tabPy").classList.toggle("active", labMode === "python");
-      document.getElementById("labFrame").style.display = labMode === "html" ? "block" : "none";
+      document.getElementById("labFrame").style.display = labMode === "web" ? "block" : "none";
       document.getElementById("labConsole").style.display = labMode === "python" ? "block" : "none";
-      document.getElementById("labTitle").textContent = customFile || (labMode === "html" ? "1_kerangka_html.html" : "4_variabel_python.py");
+      document.getElementById("labTitle").textContent = customFile || (labMode === "web" ? "1_kerangka_html.html" : "13_variabel_python.py");
+    }
+
+    function evalConditionPy(condStr, env) {
+      let js = condStr.trim()
+        .replace(/\band\b/g, "&&")
+        .replace(/\bor\b/g, "||")
+        .replace(/\bnot\s+/g, "!")
+        .replace(/\bTrue\b/g, "true")
+        .replace(/\bFalse\b/g, "false");
+      for (const k of Object.keys(env).sort((a, b) => b.length - a.length)) {
+        const v = typeof env[k] === "string" ? JSON.stringify(env[k]) : env[k];
+        js = js.replace(new RegExp(`\\b${k}\\b`, "g"), v);
+      }
+      try { return Boolean(Function(`"use strict"; return (${js});`)()); } catch { return false; }
     }
 
     function runPyLight(src) {
@@ -2030,6 +2415,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       while (i < lines.length) {
         const tr = lines[i].trim();
         if (!tr || tr.startsWith("#")) { i++; continue; }
+
         const fm = tr.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+range\(([^)]+)\):$/);
         if (fm) {
           const vname = fm[1];
@@ -2048,6 +2434,39 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
           }
           continue;
         }
+
+        const ifm = tr.match(/^if\s+(.+):$/);
+        if (ifm) {
+          const branches = [{ cond: ifm[1], blk: [] }];
+          i++;
+          while (i < lines.length) {
+            const rawLine = lines[i];
+            const indented = rawLine.startsWith("    ") || rawLine.startsWith("\t");
+            const trimL = rawLine.trim();
+            if (!trimL) { i++; continue; }
+            if (indented) {
+              branches[branches.length - 1].blk.push(trimL);
+              i++;
+              continue;
+            }
+            const elifm = trimL.match(/^elif\s+(.+):$/);
+            if (elifm) {
+              branches.push({ cond: elifm[1], blk: [] });
+              i++;
+              continue;
+            }
+            if (trimL === "else:") {
+              branches.push({ cond: null, blk: [] });
+              i++;
+              continue;
+            }
+            break;
+          }
+          const matched = branches.find(b => b.cond === null || evalConditionPy(b.cond, env));
+          if (matched) matched.blk.forEach(execLine);
+          continue;
+        }
+
         execLine(tr);
         i++;
       }
@@ -2056,7 +2475,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
 
     function runLabNow() {
       const code = document.getElementById("labEditor").value;
-      if (labMode === "html") {
+      if (labMode === "web") {
         const styledPreview = `<style>body{font-family:system-ui,-apple-system,sans-serif;color:#f1f5f9;background:#0b1120;padding:16px;line-height:1.6;}a{color:#4cc9f0;}</style>` + code;
         document.getElementById("labFrame").srcdoc = styledPreview;
       } else {
@@ -2067,7 +2486,7 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
     function sendToLab(id) {
       const found = allLessons().find(x => x.id === id);
       if (!found) return;
-      const mode = found.mode === "python" ? "python" : "html";
+      const mode = found.mode === "python" ? "python" : "web";
       switchLabTab(mode, found.file);
       document.getElementById("labEditor").value = found.code;
       labBackup = found.code;
@@ -2075,14 +2494,15 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
       document.getElementById("lab").scrollIntoView({ behavior: "smooth" });
     }
 
-    document.getElementById("tabHtml").addEventListener("click", () => {
-      switchLabTab("html", LESSONS[0].file);
+    document.getElementById("tabWeb").addEventListener("click", () => {
+      switchLabTab("web", LESSONS[0].file);
       document.getElementById("labEditor").value = LESSONS[0].code;
       labBackup = LESSONS[0].code;
       runLabNow();
     });
     document.getElementById("tabPy").addEventListener("click", () => {
-      const pyFirst = LESSONS.find(x => x.track === "python") || LESSONS[3];
+      const pyFirst = LESSONS.find(x => x.track === "python");
+      if (!pyFirst) return;
       switchLabTab("python", pyFirst.file);
       document.getElementById("labEditor").value = pyFirst.code;
       labBackup = pyFirst.code;
@@ -2110,16 +2530,10 @@ print("Hasil 2:", setelah_potongan(250000, 20))`
     window.addEventListener("resize", () => drawStage(vidProg));
 
     document.getElementById("heroSnippet").innerHTML = hiCode(
-`<!DOCTYPE html>
-<html lang="id">
-<head>
-  <title>Judul Halaman</title>
-</head>
-<body>
-  <h1>Halo Dunia!</h1>
-  <p>Paragraf pertama saya.</p>
-</body>
-</html>`
+`1. Dasar HTML (struktur)
+2. CSS Dasar -> Box Model -> Grid
+3. CSS Rumit -> Var, Glass & Keyframes
+4. JS Dasar -> Array/DOM -> State/Async`
     );
 
     renderLessons();
